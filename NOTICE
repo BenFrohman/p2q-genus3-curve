@@ -1,0 +1,17 @@
+The genus-3 curve y^2 = 2F(x) from the p^2 q jump problem (Lean 4 formalization and paper)
+Copyright (c) 2026 Benjamin Stanley Frohman
+
+This product was created by Benjamin Stanley Frohman
+(ORCID https://orcid.org/0009-0006-7068-3718), Independent Researcher, Texas, United States.
+
+The Lean code is licensed under the Apache License, Version 2.0 (see LICENSE).
+The paper in paper/ is licensed under the Creative Commons Attribution 4.0 International
+License (CC-BY-4.0; see paper/LICENSE).
+
+The files in P2qGenus3/Ported/ are ported from BenFrohman/p2q-jumps-lean (merge 8ba86d5),
+by the same author, under the same license.
+
+If you use this work, please cite it:
+  Benjamin Stanley Frohman, "The genus-3 curve y^2 = 2F(x) from the line r = p + 4 of the
+  p^2 q jump problem: what Lean checks and what is open",
+  https://github.com/BenFrohman/p2q-genus3-curve (see CITATION.cff).
