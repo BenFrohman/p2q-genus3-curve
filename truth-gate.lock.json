@@ -3,7 +3,7 @@
   "repo": "BenFrohman/p2q-genus3-curve",
   "toolchain": "leanprover/lean4:v4.26.0",
   "semantics": "P2qGenus3/Semantics.lean",
-  "generatedAtCommit": "unknown",
+  "generatedAtCommit": "1746db9c7f36071bd57293fed1815d4ef715f50d",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
