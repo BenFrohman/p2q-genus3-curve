@@ -1,0 +1,145 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/p2q-genus3-curve",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "semantics": "P2qGenus3/Semantics.lean",
+  "generatedAtCommit": "1746db9c7f36071bd57293fed1815d4ef715f50d",
+  "approval": {
+    "status": "PENDING AUTHOR APPROVAL",
+    "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/p2q-genus3-curve.tex",
+    "sha256": "d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9"
+  },
+  "open": {
+    "RationalPointsConjecture": "OPEN. Named Prop P2qGenus3.RationalPointsConjecture (Open.lean); not assumed anywhere.",
+    "IntegralPointsConjecture": "OPEN. Named Prop P2qGenus3.IntegralPointsConjecture (Open.lean); not assumed anywhere.",
+    "note": "Chabauty-Coleman and the Mordell-Weil rank of the Jacobian are not in Lean or Mathlib. Python search output is a heuristic only."
+  },
+  "transcriptionRegionSha256": "f4dfc8b73aaba5a94b62b72d662e16ca1d700be21f8dae5274c9ed255eebf966",
+  "entries": [
+    {
+      "id": "sqfree",
+      "leanTheorem": "P2qGenus3.F_no_repeated_root",
+      "publicTheorem": "P2qGenus3.Semantics.F_no_repeated_root_locked",
+      "paperLabel": "thm:sqfree",
+      "status": "Proved outright (explicit Bezout identity U F + V F' = D, D = 3444057633494424391675386651000). The genus-3 consequence is classical and NOT formalized.",
+      "quotes": [
+        "The polynomial $F$ and its derivative $F'(x)=8x^7+140x^6+948x^5+3425x^4+8256x^3+14508x^2+15952x+5760$ have no common complex zero.",
+        "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808"
+      ],
+      "paperClaimSha256": "c35e3f1ff6c437b8c0ff4a21cb0f0f710f159613f156b04dbd1e4bb8a614338e",
+      "formalClaimSha256": "79be6f4c3a2bf84d5db79711d2a504e4b5a2816dc122a8849ce1297d541fbfdd",
+      "correspondenceSha256": "5b37f85af3caaf0d32ef572cef544fa71113fd5eac36ad617e147eb0810a43c7",
+      "publicTheoremSha256": "86151cc6c5de34751aa8edcde3a597b3b5ee88a0b55a2822c6fafbf1a8d8faa2"
+    },
+    {
+      "id": "points",
+      "leanTheorem": "P2qGenus3.points_on_curve",
+      "publicTheorem": "P2qGenus3.Semantics.points_on_curve_locked",
+      "paperLabel": "thm:points",
+      "status": "Proved outright (norm_num).",
+      "quotes": [
+        "The points $(-4,92)$, $(-4,-92)$, $(-12,10020)$ and $(-12,-10020)$ lie on $C$.",
+        "C\\colon\\quad y^2=2F(x)."
+      ],
+      "paperClaimSha256": "7cf81e728f94b9ad87bbd971de7c2ea89f0a4a1c8bb7bbc200d4d0e74e5f74b9",
+      "formalClaimSha256": "f2c40b01b4b8f50508e5329d5ba72a0577b72584d9a8ecb5832dc66272ebe802",
+      "correspondenceSha256": "f708c2c8bb58d9b4cfafc308401b034c8cd0f57e26ac90c12019b338283c7585",
+      "publicTheoremSha256": "8af23e92d42ad76f9249f9e0e752b976142f33719e0f14275cb055e77b99113a"
+    },
+    {
+      "id": "infinity",
+      "leanTheorem": "P2qGenus3.two_not_rat_square",
+      "publicTheorem": "P2qGenus3.Semantics.two_not_rat_square_locked",
+      "paperLabel": "thm:infinity",
+      "status": "Proved outright (irrationality of sqrt 2). Paper: hence the points at infinity are not rational.",
+      "quotes": [
+        "The number $2$ is not the square of a rational number."
+      ],
+      "paperClaimSha256": "017a2c29db643a138034595225f16257ae35314959f84dace835a82dd6870ae1",
+      "formalClaimSha256": "0a436aa7976bbd90126a6a25133d5d277298b351dfe907811a1e4d76e32935ab",
+      "correspondenceSha256": "f49d9ab6d818b4375199a3a1503a795486df90845c1b79e78b2bee0f020cd2e6",
+      "publicTheoremSha256": "fef78fe673c8b7c5dd8b478b30d335d8b428fa3771b509f206667e79dbef39f5"
+    },
+    {
+      "id": "mod16",
+      "leanTheorem": "P2qGenus3.no_integer_point_mod16",
+      "publicTheorem": "P2qGenus3.Semantics.no_integer_point_mod16_locked",
+      "paperLabel": "thm:mod16",
+      "status": "Proved outright (decide in ZMod 16). A congruence condition on integer points, not a local obstruction.",
+      "quotes": [
+        "If $x$ and $y$ are integers with $x\\equiv 1,3,9$ or $11 \\pmod{16}$, then $y^2\\ne 2F(x)$."
+      ],
+      "paperClaimSha256": "d5a0473e0189ffaf8e5e8ca2b516b48d8413888652fd4fa13e33b93be626e636",
+      "formalClaimSha256": "dd5191bee025bb56d33dca68c18d7a6fbc1ce510673e7d71af9e52914f92dda3",
+      "correspondenceSha256": "e99622de9d19a1dfee8615ed121647a08235f19d05df552f777e83ffa7ad70cf",
+      "publicTheoremSha256": "29884e4d07c5311b191adb1a7af62cf8a4b9259d41c0ff4d58be6e0e937b3f8c"
+    },
+    {
+      "id": "small",
+      "leanTheorem": "P2qGenus3.integer_points_small",
+      "publicTheorem": "P2qGenus3.Semantics.integer_points_small_locked",
+      "paperLabel": "thm:small",
+      "status": "Proved outright; kernel certificate Cert.cert_points (decide +kernel, no native_decide) for |x| <= 10^4.",
+      "quotes": [
+        "Let $x$ and $y$ be integers with $|x|\\le 10^4$. Then $y^2=2F(x)$ if and only if $(x,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$."
+      ],
+      "paperClaimSha256": "30cd27a227ac5b568b2d13158d1900e8806ad7c49ed71721d701ba7ee8a23f58",
+      "formalClaimSha256": "cf95e9b3ba9f85cf74ccefa9748d3202ea7ee0805d356e26ba4baffc0f08100c",
+      "correspondenceSha256": "58135af551a10199b3a29d913e4e4a7dac77e2f51513330f1931f5ff41ebc4c9",
+      "publicTheoremSha256": "f3b8a42e01d4ac2573f3d221e76ec2f6e646bf1024e3ab7d76166a341c9d85d0"
+    },
+    {
+      "id": "divisible",
+      "leanTheorem": "P2qGenus3.no_point_with_divisible_y",
+      "publicTheorem": "P2qGenus3.Semantics.no_point_with_divisible_y_locked",
+      "paperLabel": "thm:divisible",
+      "status": "Proved outright: x + 4 | 92^2 = 8464, then the small-points certificate.",
+      "quotes": [
+        "There are no integers $x\\ge 0$ and $y$ with $y^2=2F(x)$ and $x+4\\mid y$."
+      ],
+      "paperClaimSha256": "25af6491fcf7974dcf92ace880339f4a554a3268234c88d6363044055b1d54f1",
+      "formalClaimSha256": "4149fede6c1392e68bbb691610a58bd8be9005d367e0e00ae61c65b962fa9097",
+      "correspondenceSha256": "4c3c88118111815b5c0d2fb82cca014be3a7d7392558c8ea148c76922560ee48",
+      "publicTheoremSha256": "5b2d85a868a37b04006bb424eef084ba8730742e4bd188e91846e3085f595cc4"
+    },
+    {
+      "id": "link",
+      "leanTheorem": "P2qGenus3.r2st_gives_point",
+      "publicTheorem": "P2qGenus3.Semantics.r2st_gives_point_locked",
+      "paperLabel": "thm:link",
+      "status": "Proved outright from the ported P2qJumps.r2st_reduction; the jumps hypothesis is explicit on both sides.",
+      "quotes": [
+        "Let $p,q,r,s,t$ be primes with $p\\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$. Then $r=p+4$, and $y=(p+4)(p+12)(s-t)$ is an integer with $y^2=2F(p)$ and $p+4\\mid y$.",
+        "\\varphi(N)=\\varphi(n)+12,\\qquad \\sigma(N)=\\sigma(n)+12 ."
+      ],
+      "paperClaimSha256": "47a891061ee08f60469a804d05cfe9a3369dba4b7a5218bff2e68fddb75814f1",
+      "formalClaimSha256": "a9e6d582dc4aaa4d2aa25578975aa60310d8806ecfe034ced1aab03b0bc73c1e",
+      "correspondenceSha256": "1b0fd83f0ec73926ce79103cd7b50589dbb08f4362c269946a9ddcee7ab6c968",
+      "publicTheoremSha256": "25d90a7fae3c30052625aa2b5e8869bf642ee6c431009fb857d78021640a1628"
+    },
+    {
+      "id": "viacurve",
+      "leanTheorem": "P2qGenus3.r2st_empty_via_curve",
+      "publicTheorem": "P2qGenus3.Semantics.r2st_empty_via_curve_locked",
+      "paperLabel": "cor:viacurve",
+      "status": "Proved outright: a second proof of the known P2qJumps.r2st_empty, via the curve. Not a new p^2 q case.",
+      "quotes": [
+        "There are no primes $p,q,r,s,t$ with $p\\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$.",
+        "\\varphi(N)=\\varphi(n)+12,\\qquad \\sigma(N)=\\sigma(n)+12 ."
+      ],
+      "paperClaimSha256": "64a31bfa01705b2c97658777a84243c2cc8f7b55b7972b65cea14d44ef42228f",
+      "formalClaimSha256": "a56b48c68e7be5eff5daac6d933e0effa8b4324c0da24c8c87a34eeeae96d5c2",
+      "correspondenceSha256": "f6c45911147346f25075ef1ce618271f8d15e0396b54aaa0449ffee09554494c",
+      "publicTheoremSha256": "e6000df81333d89c4cabc702911da3c96723b905ad3c672d95f0d315b5e38076"
+    }
+  ]
+}

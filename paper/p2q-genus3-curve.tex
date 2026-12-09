@@ -1,0 +1,168 @@
+% Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under CC BY 4.0 (see paper/LICENSE).
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\sloppy
+\emergencystretch=3em
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{The genus-3 curve $y^2=2F(x)$ from the line $r=p+4$ of the $p^2q$ jump problem: what Lean checks and what is open}
+\author{Benjamin Stanley Frohman\\
+Independent Researcher, Texas, United States\\
+ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the problem of simultaneous totient and divisor-sum jumps of length $12$ for $n=p^2q$, the factor shape $N=n+12=r^2st$ forces $r=p+4$ and makes $2F(p)$ a perfect square, where $F$ is an explicit octic. This note studies the hyperelliptic curve $C\colon y^2=2F(x)$ on its own. We prove in Lean~4 (Mathlib), with the standard axioms only, that $F$ is squarefree, that $(-4,\pm 92)$ and $(-12,\pm 10020)$ lie on $C$, that the points at infinity of $C$ are not rational, a congruence obstruction modulo $16$, that these four points are the only integer points with $|x|\le 10^4$, and that no integer point with $x\ge 0$ has $x+4\mid y$. The last fact gives a second proof that the shape $r^2st$ does not occur. The determination of all rational points of $C$ is open: it would need the Mordell--Weil rank of the Jacobian and Chabauty--Coleman methods, which are not in Lean or Mathlib. The curve has no bearing on the question of a polynomial bijection $\Q\times\Q\to\Q$.
+\end{abstract}
+
+\section{Origin of the curve}
+\label{sec:origin}
+
+Let $p\ne q$ be primes, $n=p^2q$ and $N=n+12$, and assume both jumps
+\[
+\varphi(N)=\varphi(n)+12,\qquad \sigma(N)=\sigma(n)+12 .
+\]
+This is the setting of the paper \emph{Further constraints on simultaneous totient and divisor-sum jumps of length 12: the form $n=p^2q$} (Zenodo, concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}) and of its Lean repository \href{https://github.com/BenFrohman/p2q-jumps-lean}{BenFrohman/p2q-jumps-lean}. Its Theorem ``The line $r=p+4$'' (file \path{paper/p2q-jumps-v1.4.tex}, sha256 \texttt{4d0c87f8e0066096\allowbreak{}937347ca89cfeeb1\allowbreak{}4ae2bcb7559a8bb8\allowbreak{}ffb052467fa7ca3f}, at merge \texttt{8ba86d5}) states that if $N=r^2st$ with $r=p+4$ then
+\[
+\sigma^2-4\pi=\frac{2F(p)}{(p+4)^2(p+12)^2},\qquad \sigma=s+t,\ \pi=st,
+\]
+where
+\[
+F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808 .
+\]
+In Lean this octic is \lean{P2qJumps.F8} (\path{P2qJumps/R2ST.lean}), and the theorem \lean{P2qJumps.r2st_reduction} proves: if $N=r^2st$ with pairwise distinct primes $r,s,t\ge 5$, then $r=p+4$ and $(p+4)^2(p+12)^2(s-t)^2=2F(p)$. The present repository ports that file, \path{P2qJumps/Arith.lean} and \path{P2qJumps/Q_neg_positivity.lean} verbatim, and the definition \lean{P2qJumps.Jumps} from \path{P2qJumps/Statement.lean}, with the same toolchain (Lean v4.26.0, Mathlib v4.26.0). The curve of this note is
+\[
+C\colon\quad y^2=2F(x).
+\]
+In Lean, $F$ is \lean{P2qGenus3.F} and the equation is \lean{P2qGenus3.OnCurve}.
+
+\section{The curve}
+\label{sec:curve}
+
+\begin{theorem}[$F$ is squarefree; \lean{P2qGenus3.F_no_repeated_root}]
+\label{thm:sqfree}
+The polynomial $F$ and its derivative $F'(x)=8x^7+140x^6+948x^5+3425x^4+8256x^3+14508x^2+15952x+5760$ have no common complex zero.
+\end{theorem}
+
+\begin{proof}
+There are polynomials $U,V$ with integer coefficients, of degrees $6$ and $7$, such that $UF+VF'=D$ with $D=3444057633494424391675386651000\ne 0$. The identity is checked by \texttt{ring} in every commutative ring (\lean{P2qGenus3.bezout_identity}); at a common zero the left side vanishes.
+\end{proof}
+
+\begin{remark}[Genus]
+Since $F$ is squarefree of degree $8$, the smooth projective model of $C$ is a hyperelliptic curve of genus $3$. This genus formula is classical and is not formalized here; only Theorem~\ref{thm:sqfree} is kernel-checked. A computer algebra system (SymPy) also reports that $F$ is irreducible over $\Q$; that is not kernel-checked and is not used.
+\end{remark}
+
+\begin{theorem}[Four rational points; \lean{P2qGenus3.points_on_curve}]
+\label{thm:points}
+The points $(-4,92)$, $(-4,-92)$, $(-12,10020)$ and $(-12,-10020)$ lie on $C$.
+\end{theorem}
+
+Indeed $2F(-4)=8464=92^2$ and $2F(-12)=100400400=10020^2$. These are exactly the values of $x$ at which the denominator $(x+4)^2(x+12)^2$ of Section~\ref{sec:origin} vanishes, so none of them comes from the $p^2q$ problem.
+
+\begin{theorem}[Points at infinity; \lean{P2qGenus3.two_not_rat_square}]
+\label{thm:infinity}
+The number $2$ is not the square of a rational number.
+\end{theorem}
+
+The leading coefficient of $2F$ is $2$, so the two points at infinity of the smooth model satisfy $(y/x^4)^2=2$; by Theorem~\ref{thm:infinity} they are not rational. Every rational point of $C$ is therefore one of its affine points.
+
+\begin{theorem}[Congruence obstruction; \lean{P2qGenus3.no_integer_point_mod16}]
+\label{thm:mod16}
+If $x$ and $y$ are integers with $x\equiv 1,3,9$ or $11 \pmod{16}$, then $y^2\ne 2F(x)$.
+\end{theorem}
+
+\begin{proof}
+Modulo $16$, $2F(x)\equiv 8$ for $x\equiv 1,9$ and $2F(x)\equiv 12$ for $x\equiv 3,11$, and the squares modulo $16$ are $0,1,4,9$. The table is checked by \texttt{decide} in $\Z/16\Z$ (\lean{P2qGenus3.mod16_table}).
+\end{proof}
+
+The curve has the rational points of Theorem~\ref{thm:points}, so it has points over every completion of $\Q$; Theorem~\ref{thm:mod16} is a congruence condition on integer points, not a local obstruction to rational points.
+
+\begin{theorem}[Small integer points; \lean{P2qGenus3.integer_points_small}]
+\label{thm:small}
+Let $x$ and $y$ be integers with $|x|\le 10^4$. Then $y^2=2F(x)$ if and only if $(x,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$.
+\end{theorem}
+
+\begin{proof}
+The kernel certificate \lean{P2qGenus3.Cert.cert_points} evaluates, by kernel reduction (\texttt{decide +kernel}, no \texttt{native\_decide}), a checker that for every $0\le n\le 10^4$ verifies $k^2<2F(n)<(k+1)^2$ for a proposed $k$ (or $2F(n)<0$), and the same for $2F(-n)$ unless $n\in\{4,12\}$. The soundness lemma \lean{P2qGenus3.Cert.pointCheck_sound} turns this into the statement; for $x=-4$ and $x=-12$ one solves $y^2=92^2$ and $y^2=10020^2$.
+\end{proof}
+
+\section{The link with the \texorpdfstring{$p^2q$}{p2q} problem}
+\label{sec:link}
+
+\begin{theorem}[The $p^2q$ link; \lean{P2qGenus3.r2st_gives_point}]
+\label{thm:link}
+Let $p,q,r,s,t$ be primes with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$. Then $r=p+4$, and $y=(p+4)(p+12)(s-t)$ is an integer with $y^2=2F(p)$ and $p+4\mid y$.
+\end{theorem}
+
+\begin{proof}
+This is \lean{P2qJumps.r2st_reduction} (ported) together with $(p+4)^2(p+12)^2(s-t)^2=\bigl((p+4)(p+12)(s-t)\bigr)^2$.
+\end{proof}
+
+\begin{theorem}[No point with $x+4\mid y$; \lean{P2qGenus3.no_point_with_divisible_y}]
+\label{thm:divisible}
+There are no integers $x\ge 0$ and $y$ with $y^2=2F(x)$ and $x+4\mid y$.
+\end{theorem}
+
+\begin{proof}
+Polynomial division gives $2F(x)=92^2+(x+4)Q_4(x)$ with $Q_4\in\Z[x]$ (\lean{P2qGenus3.twoF_sub_sq92}). If $x+4\mid y$, then $x+4$ divides $y^2-(x+4)Q_4(x)=92^2=8464$, so $x\le 8460$. Theorem~\ref{thm:small} then forces $x\in\{-4,-12\}$, contradicting $x\ge 0$.
+\end{proof}
+
+\begin{corollary}[The shape $r^2st$, via the curve; \lean{P2qGenus3.r2st_empty_via_curve}]
+\label{cor:viacurve}
+There are no primes $p,q,r,s,t$ with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:link} gives an integer point $(p,y)$ of $C$ with $p\ge 0$ and $p+4\mid y$; Theorem~\ref{thm:divisible} excludes it.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:viacurve} is already a theorem of the $p^2q$ repository, \texttt{P2qJumps.r2st\_empty} (not ported here), whose last step uses $r\mid p^3-p^2-12$ and hence $p+4\mid 92$. The proof here uses only the curve: the divisibility $p+4\mid y$ that every $p^2q$ point carries, and the kernel certificate for $|x|\le 10^4$. It is a second proof of a known result, not a new case of the $p^2q$ problem. In particular nothing about $C$ is needed to close the $r^2st$ case.
+\end{remark}
+
+\section{What is open}
+\label{sec:open}
+
+\begin{conjecture}[Rational points; \texttt{RationalPointsConjecture}, OPEN]
+\label{conj:rational}
+The affine rational points of $C$ are exactly $(-4,\pm 92)$ and $(-12,\pm 10020)$.
+\end{conjecture}
+
+In Lean this is the definition \lean{P2qGenus3.RationalPointsConjecture}; the integral version is \lean{P2qGenus3.IntegralPointsConjecture}, and \lean{P2qGenus3.integral_of_rational} proves that the first implies the second. Both are open. Nothing in the repository assumes either one, and the repository declares no axiom.
+
+A proof of Conjecture~\ref{conj:rational} would go through the Jacobian $J$ of $C$, an abelian threefold. If the Mordell--Weil rank of $J(\Q)$ is at most $2$, i.e.\ less than the genus, the Chabauty--Coleman method gives an explicit upper bound for the number of rational points, and in favourable cases this bound, possibly combined with a Mordell--Weil sieve, determines $C(\Q)$. If the rank is $3$ or more, the classical method does not apply. Neither the rank of $J(\Q)$ nor any Chabauty--Coleman computation has been carried out for this note, and none of the required theory (Jacobians of curves of higher genus, $p$-adic integration, Mordell--Weil groups of abelian varieties) is available in Lean or Mathlib.
+
+\begin{remark}[Heuristic search, not a proof]
+A Python search over $x=a/b$ in lowest terms with $|a|\le 1500$ and $1\le b\le 149$ found no rational points of $C$ other than the four of Theorem~\ref{thm:points}. This is evidence only. It is not kernel-checked and is not counted as a proof of anything.
+\end{remark}
+
+\section{No bearing on the polynomial bijection question}
+\label{sec:bijection}
+
+It is an open question whether there is a polynomial $f\in\Q[x,y]$ that induces a bijection $\Q\times\Q\to\Q$. That question is about polynomial maps of the whole plane. The curve $C$ is one fixed curve, and its rational points do not determine or constrain which polynomial maps $\Q\times\Q\to\Q$ are bijective. Neither the results above nor a full determination of $C(\Q)$ would bear on that question.
+
+\section{Verification}
+\label{sec:verification}
+
+All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}, toolchain \texttt{leanprover/lean4:v4.26.0}, Mathlib \texttt{v4.26.0}. Each numbered theorem and the corollary are locked by the Truth Gate: an independent Lean transcription of the statement (\texttt{paper\_claim}), the Lean statement (\texttt{formal\_claim}), and a proof of their equivalence (\texttt{intended\_correspondence}), with the sha256 of this file. Every locked theorem depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry} and no \texttt{native\_decide}, as reported by the continuous-integration runs. To rebuild:
+\begin{verbatim}
+git clone https://github.com/BenFrohman/p2q-genus3-curve
+cd p2q-genus3-curve && lake exe cache get && lake build
+\end{verbatim}
+The kernel checks that the Lean development proves the locked statements. Whether each transcription says what the English sentence means is a separate check, for the author or an independent reader.
+
+\paragraph{License.} This paper is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The Lean code is licensed under the Apache License 2.0.
+
+\end{document}

@@ -1,0 +1,52 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Real lake build (Mathlib from cache, never skipped) and a standard-axioms check of every public
+# theorem (scripts/AxiomCheck.lean). Red on any build error, any sorry, or any axiom outside
+# propext, Classical.choice, Quot.sound.
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: lake build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -n "declaration uses 'sorry'" build.log; then echo "FAIL: sorry"; exit 1; fi
+      - name: Standard axioms only
+        run: |
+          set -o pipefail
+          lake env lean scripts/AxiomCheck.lean 2>&1 | tee axioms.txt
+          python3 - <<'PY'
+          import re, sys
+          lines = []
+          for l in open("axioms.txt", encoding="utf-8").read().splitlines():
+              if lines and l[:1].isspace(): lines[-1] += " " + l.strip()
+              elif l.strip(): lines.append(l)
+          ok = re.compile(r"depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*)?\]$|does not depend on any axioms$")
+          bad = [l for l in lines if not ok.search(l)]
+          want = len(re.findall(r"^#print axioms ", open("scripts/AxiomCheck.lean", encoding="utf-8").read(), re.M))
+          print(f"{len(lines)} reports, {want} requested, {len(bad)} bad")
+          for b in bad: print("BAD:", b)
+          sys.exit(1 if bad or len(lines) != want else 0)
+          PY
