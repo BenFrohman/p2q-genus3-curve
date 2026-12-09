@@ -1,5 +1,79 @@
 # p2q-genus3-curve
 
-Benjamin Stanley Frohman, Independent Researcher, Texas, United States (ORCID 0009-0006-7068-3718).
+[![Lean CI](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/lean.yml)
+[![Truth Gate](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/truth-gate.yml)
+[![Kernel certificate](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/kernel-certificate.yml)
+[![Paper PDF](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/paper.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-genus3-curve/actions/workflows/paper.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
 
-Lean 4 formalization and paper on the genus-3 curve y^2 = 2F(x) from the p^2 q jump problem. The content arrives in the first pull request.
+**Benjamin Stanley Frohman**, Independent Researcher, Texas, United States
+([ORCID 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)).
+
+Lean 4 (Mathlib) formalization and paper on the hyperelliptic curve
+
+    C :  y² = 2 F(x),   F(x) = x⁸ + 20x⁷ + 158x⁶ + 685x⁵ + 2064x⁴ + 4836x³ + 7976x² + 5760x − 2808,
+
+which comes from the line `r = p + 4` of the `p² q` jump problem
+([BenFrohman/p2q-jumps-lean](https://github.com/BenFrohman/p2q-jumps-lean), paper concept DOI
+[10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)). There, if `n = p² q` satisfies
+`φ(n+12) = φ(n) + 12` and `σ(n+12) = σ(n) + 12` and `n + 12 = r² s t` (pairwise distinct primes `r, s, t ≥ 5`),
+then `r = p + 4` and `(p+4)² (p+12)² (s−t)² = 2 F(p)` (`P2qJumps.r2st_reduction`, `P2qJumps.F8`,
+`P2qJumps/R2ST.lean`; ported here verbatim in `P2qGenus3/Ported/`).
+
+Toolchain: `leanprover/lean4:v4.26.0`, Mathlib `v4.26.0` (the same as `p2q-jumps-lean`).
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `admit`, no `native_decide`, no `axiom`.
+
+## What is proved (kernel-checked)
+
+| Statement | Lean theorem |
+|---|---|
+| `F` and `F'` have no common complex zero (`F` squarefree), by an explicit Bézout identity | `F_no_repeated_root` |
+| `(−4, ±92)` and `(−12, ±10020)` lie on `C` | `points_on_curve` |
+| `2` is not a rational square, so the points at infinity of `C` are not rational | `two_not_rat_square` |
+| no integer point with `x ≡ 1, 3, 9, 11 (mod 16)` | `no_integer_point_mod16` |
+| for `|x| ≤ 10⁴` the integer points are exactly the four above (kernel certificate, `decide +kernel`) | `integer_points_small`, `Cert.cert_points` |
+| no integer point with `x ≥ 0` has `x + 4 ∣ y` | `no_point_with_divisible_y` |
+| a `p²q` solution with `N = r²st` gives `r = p + 4` and the integer point `(p, (p+4)(p+12)(s−t))`, with `p + 4 ∣ y` | `r2st_gives_point` |
+| hence the shape `N = r²st` does not occur (a second proof of the known `P2qJumps.r2st_empty`) | `r2st_empty_via_curve` |
+
+Each of these is locked by the Truth Gate (`P2qGenus3/Semantics.lean`, `truth-gate.lock.json`, see
+[TRUTH_GATE.md](TRUTH_GATE.md)). The transcriptions are **pending the author's approval**.
+
+## What is open
+
+* **`RationalPointsConjecture` (OPEN):** the affine rational points of `C` are exactly `(−4, ±92)`, `(−12, ±10020)`.
+* **`IntegralPointsConjecture` (OPEN):** the same for integer points. (`integral_of_rational` proves that the first implies the second.)
+
+Both are named `Prop`s in `P2qGenus3/Open.lean`; nothing assumes them. A proof would need the Mordell–Weil
+rank of the Jacobian of `C` (an abelian threefold) and Chabauty–Coleman methods, none of which is in Lean or
+Mathlib. A Python search (`|a| ≤ 1500`, `b ≤ 149` for `x = a/b`) found no other rational points; that is a
+heuristic, not a proof.
+
+The genus of `C` is 3 because `F` is squarefree of degree 8; the genus formula itself is classical and not
+formalized. The curve has no bearing on the question of a polynomial bijection `ℚ × ℚ → ℚ`.
+
+## Layout
+
+* `P2qGenus3/Curve.lean`: `F`, `F'`, the curve, the Bézout identity.
+* `P2qGenus3/Cert.lean`: the kernel certificate for `|x| ≤ 10⁴`.
+* `P2qGenus3/Points.lean`: points, points at infinity, the mod-16 obstruction, small points, the divisibility lemma.
+* `P2qGenus3/Link.lean`: the link with the `p² q` problem.
+* `P2qGenus3/Open.lean`: the open statements (definitions only).
+* `P2qGenus3/Semantics.lean`: the Truth Gate lock.
+* `P2qGenus3/Ported/`: `Jumps`, `Arith`, `Q_neg_positivity`, `R2ST` from `p2q-jumps-lean` (merge `8ba86d5`).
+* `paper/p2q-genus3-curve.tex`: the paper (built by the `Paper PDF` workflow with Tectonic).
+
+## Build
+
+    lake exe cache get && lake build
+
+CI is authoritative: `Lean CI` (build and standard axioms), `Truth Gate`, `Kernel certificate`
+(`#print axioms` of every theorem and an external kernel replay of every module), `Paper PDF`,
+`Layout and headers`.
+
+## License and citation
+
+Lean code: [Apache-2.0](LICENSE). Paper: [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) and
+[CITATION.cff](CITATION.cff); please cite this repository if you use it.
