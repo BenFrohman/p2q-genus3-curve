@@ -11,6 +11,7 @@ import P2qGenus3.Ported.R2ST
 import P2qGenus3.Curve
 import P2qGenus3.Cert
 import P2qGenus3.Points
+import P2qGenus3.RationalPoints
 import P2qGenus3.Link
 import P2qGenus3.Open
 import P2qGenus3.Semantics
