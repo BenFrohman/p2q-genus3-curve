@@ -24,7 +24,7 @@ ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
 \maketitle
 
 \begin{abstract}
-In the problem of simultaneous totient and divisor-sum jumps of length $12$ for $n=p^2q$, the factor shape $N=n+12=r^2st$ forces $r=p+4$ and makes $2F(p)$ a perfect square, where $F$ is an explicit octic. This note studies the hyperelliptic curve $C\colon y^2=2F(x)$ on its own. We prove in Lean~4 (Mathlib), with the standard axioms only, that $F$ is squarefree, that $(-4,\pm 92)$ and $(-12,\pm 10020)$ lie on $C$, that the points at infinity of $C$ are not rational, a congruence obstruction modulo $16$, that these four points are the only integer points with $|x|\le 10^4$, and that no integer point with $x\ge 0$ has $x+4\mid y$. The last fact gives a second proof that the shape $r^2st$ does not occur. The determination of all rational points of $C$ is open: it would need the Mordell--Weil rank of the Jacobian and Chabauty--Coleman methods, which are not in Lean or Mathlib. The curve has no bearing on the question of a polynomial bijection $\Q\times\Q\to\Q$.
+In the problem of simultaneous totient and divisor-sum jumps of length $12$ for $n=p^2q$, the factor shape $N=n+12=r^2st$ forces $r=p+4$ and makes $2F(p)$ a perfect square, where $F$ is an explicit octic. This note studies the hyperelliptic curve $C\colon y^2=2F(x)$ on its own. We prove in Lean~4 (Mathlib), with the standard axioms only, that $F$ is squarefree, that $(-4,\pm 92)$ and $(-12,\pm 10020)$ lie on $C$, that the points at infinity of $C$ are not rational, a congruence obstruction modulo $16$, that these four points are the only integer points with $|x|\le 10^4$, and that no integer point with $x\ge 0$ has $x+4\mid y$. The last fact gives a second proof that the shape $r^2st$ does not occur. For rational points we prove that every prime dividing the denominator of $x$ is $\equiv\pm 1\pmod 8$, and that the four points are the only rational points with denominator at most $50$ and numerator of absolute value at most $3000$. The determination of all rational points of $C$ remains open: it would need the Mordell--Weil rank of the Jacobian and Chabauty--Coleman methods, which are not in Lean or Mathlib. The curve has no bearing on the question of a polynomial bijection $\Q\times\Q\to\Q$.
 \end{abstract}
 
 \section{Origin of the curve}
@@ -98,6 +98,31 @@ Let $x$ and $y$ be integers with $|x|\le 10^4$. Then $y^2=2F(x)$ if and only if 
 The kernel certificate \lean{P2qGenus3.Cert.cert_points} evaluates, by kernel reduction (\texttt{decide +kernel}, no \texttt{native\_decide}), a checker that for every $0\le n\le 10^4$ verifies $k^2<2F(n)<(k+1)^2$ for a proposed $k$ (or $2F(n)<0$), and the same for $2F(-n)$ unless $n\in\{4,12\}$. The soundness lemma \lean{P2qGenus3.Cert.pointCheck_sound} turns this into the statement; for $x=-4$ and $x=-12$ one solves $y^2=92^2$ and $y^2=10020^2$.
 \end{proof}
 
+\section{Rational points: denominators and bounded height}
+\label{sec:rational}
+
+Write a rational number $x$ in lowest terms as $x=a/b$ with $a,b\in\Z$ coprime and $b\ge 1$. Put $F_h(a,b)=b^8F(a/b)=a^8+20a^7b+158a^6b^2+685a^5b^3+2064a^4b^4+4836a^3b^5+7976a^2b^6+5760ab^7-2808b^8$ (\lean{P2qGenus3.Fh}).
+
+\begin{theorem}[Denominators; \lean{P2qGenus3.rational_point_den_prime}]
+\label{thm:den}
+Let $x$ and $y$ be rational numbers with $y^2=2F(x)$. Then every prime $p$ that divides the denominator of $x$ satisfies $p\equiv 1$ or $p\equiv 7\pmod 8$.
+\end{theorem}
+
+\begin{proof}
+Let $x=a/b$ in lowest terms. Then $c=yb^4$ satisfies $c^2=2F_h(a,b)\in\Z$, so $c$ is an integer (\lean{P2qGenus3.rational_point_lift}). Since $F_h(a,b)\equiv a^8\pmod b$, a prime $p\mid b$ gives $c^2\equiv 2a^8\pmod p$ with $p\nmid a$. For $p=2$ this is impossible modulo $4$, because $a$ is odd and $F_h(a,b)$ is then odd (\lean{P2qGenus3.den_odd_of_lift}). For odd $p$, $2\equiv (c/a^4)^2$ is a square modulo $p$, and the second supplement to quadratic reciprocity (Mathlib's \texttt{ZMod.exists\_sq\_eq\_two\_iff}) gives $p\equiv\pm 1\pmod 8$ (\lean{P2qGenus3.den_prime_of_lift}).
+\end{proof}
+
+\begin{theorem}[Rational points of bounded height; \lean{P2qGenus3.rational_points_bounded}]
+\label{thm:bounded}
+Let $a$ and $b$ be coprime integers with $1\le b\le 50$ and $|a|\le 3000$, and let $y$ be a rational number with $y^2=2F(a/b)$. Then $(a/b,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:den}, $b$ is not divisible by any of the primes $2,3,5,11,13,19,29,37,43$, so $b\in\{1,7,17,23,31,41,47,49\}$. The kernel certificates \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} evaluate, by kernel reduction (\texttt{decide +kernel}, no \texttt{native\_decide}), a checker that for every such $b$ and every $0\le n\le 3000$ coprime to $b$ verifies that $2F_h(n,b)$ and $2F_h(-n,b)$ are not perfect squares (with the exceptions $b=1$, $-n\in\{-4,-12\}$). The soundness lemma \lean{P2qGenus3.Cert.ratCheck_sound} turns this into the statement; for $x=-4$ and $x=-12$ one solves $y^2=92^2$ and $y^2=10020^2$.
+\end{proof}
+
+Theorem~\ref{thm:bounded} is a statement about finitely many $x$. It is not the determination of all rational points (Conjecture~\ref{conj:rational} below), which remains open.
+
 \section{The link with the \texorpdfstring{$p^2q$}{p2q} problem}
 \label{sec:link}
 
@@ -142,10 +167,14 @@ The affine rational points of $C$ are exactly $(-4,\pm 92)$ and $(-12,\pm 10020)
 
 In Lean this is the definition \lean{P2qGenus3.RationalPointsConjecture}; the integral version is \lean{P2qGenus3.IntegralPointsConjecture}, and \lean{P2qGenus3.integral_of_rational} proves that the first implies the second. Both are open. Nothing in the repository assumes either one, and the repository declares no axiom.
 
-A proof of Conjecture~\ref{conj:rational} would go through the Jacobian $J$ of $C$, an abelian threefold. If the Mordell--Weil rank of $J(\Q)$ is at most $2$, i.e.\ less than the genus, the Chabauty--Coleman method gives an explicit upper bound for the number of rational points, and in favourable cases this bound, possibly combined with a Mordell--Weil sieve, determines $C(\Q)$. If the rank is $3$ or more, the classical method does not apply. Neither the rank of $J(\Q)$ nor any Chabauty--Coleman computation has been carried out for this note, and none of the required theory (Jacobians of curves of higher genus, $p$-adic integration, Mordell--Weil groups of abelian varieties) is available in Lean or Mathlib.
+A proof of Conjecture~\ref{conj:rational} would go through the Jacobian $J$ of $C$, an abelian threefold. If the Mordell--Weil rank of $J(\Q)$ is at most $2$, i.e.\ less than the genus, the Chabauty--Coleman method gives an explicit upper bound for the number of rational points, and in favourable cases this bound, possibly combined with a Mordell--Weil sieve, determines $C(\Q)$. If the rank is $3$ or more, the classical method does not apply. No Chabauty--Coleman computation has been carried out for this note, and none of the required theory (Jacobians of curves of higher genus, $p$-adic integration, Mordell--Weil groups of abelian varieties) is available in Lean or Mathlib.
+
+\begin{remark}[Computations in PARI/GP, not proofs]
+The following was computed in PARI/GP~2.17 and is not kernel-checked; none of it is used in any Lean proof. The Galois group of $F$ over $\Q$ is $S_8$. Hence $J(\Q)[2]=0$, and the only automorphisms of $C$ defined over $\Q$ are the identity and the hyperelliptic involution, so $C$ has no quotient curve over $\Q$ of smaller positive genus to map to (in particular no elliptic quotient over $\Q$). The field $K=\Q[T]/(F)$ has class number $1$ (under GRH, as computed by \texttt{bnfinit}). The class of $(-12-T)/(-4-T)$ is non-trivial in $K^\times/K^{\times 2}\Q^\times$; under the descent map this means that the divisor class $(-12,10020)-(-4,92)$ is not in $2J(\Q)$, so, as $J(\Q)[2]=0$, it has infinite order and the Mordell--Weil rank of $J(\Q)$ is at least $1$. A fake $2$-Selmer computation in the sense of Poonen--Schaefer and Stoll, with the local images at $2,3,5,11,23,167,541,1452874434098623$ and $\infty$ found by random sampling of local points, gave a group of dimension $1$, spanned by that class. This suggests that the rank is $1$ or $2$, i.e.\ less than the genus, so that Chabauty--Coleman would apply in principle; because the local images were found by sampling, this upper bound is not rigorous.
+\end{remark}
 
 \begin{remark}[Heuristic search, not a proof]
-A Python search over $x=a/b$ in lowest terms with $|a|\le 1500$ and $1\le b\le 149$ found no rational points of $C$ other than the four of Theorem~\ref{thm:points}. This is evidence only. It is not kernel-checked and is not counted as a proof of anything.
+A Python search over $x=a/b$ in lowest terms with $|a|\le 1500$ and $1\le b\le 149$, and a search with PARI/GP's \texttt{hyperellratpoints} for all $x=a/b$ with $\max(|a|,b)\le 10^5$, found no rational points of $C$ other than the four of Theorem~\ref{thm:points}. This is evidence only. It is not kernel-checked and is not counted as a proof of anything.
 \end{remark}
 
 \section{No bearing on the polynomial bijection question}

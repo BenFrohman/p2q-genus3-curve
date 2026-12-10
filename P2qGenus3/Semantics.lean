@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 import P2qGenus3.Curve
 import P2qGenus3.Points
 import P2qGenus3.Link
+import P2qGenus3.RationalPoints
 
 /-!
 # Truth Gate: the semantics lock for `paper/p2q-genus3-curve.tex`
@@ -30,7 +31,9 @@ Never edit this file or the lock to make the gate pass (see `TRUTH_GATE.md`).
 
 Nothing here is conditional: every locked statement is proved outright. The open statements
 (`P2qGenus3.RationalPointsConjecture`, `P2qGenus3.IntegralPointsConjecture`) are not locked
-theorems and are not assumed anywhere.
+theorems and are not assumed anywhere. The locked theorems `den` and `bounded` concern rational
+points with constrained denominators or bounded height only; they do not determine all rational
+points.
 -/
 
 namespace P2qGenus3.Semantics
@@ -39,7 +42,7 @@ namespace P2qGenus3.Semantics
 /-- Theorem `thm:sqfree`: the octic and its derivative (both written out as in the paper) have no
 common complex zero.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "The polynomial $F$ and its derivative $F'(x)=8x^7+140x^6+948x^5+3425x^4+8256x^3+14508x^2+15952x+5760$ have no common complex zero."
 @quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
 def paper_claim_sqfree : Prop :=
@@ -52,7 +55,7 @@ def paper_claim_sqfree : Prop :=
 /-- Theorem `thm:points`: each of the four listed pairs `(x, y)` of rationals satisfies
 `y² = 2 F(x)`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "The points $(-4,92)$, $(-4,-92)$, $(-12,10020)$ and $(-12,-10020)$ lie on $C$."
 @quote: "C\colon\quad y^2=2F(x)." -/
 def paper_claim_points : Prop :=
@@ -62,14 +65,14 @@ def paper_claim_points : Prop :=
 
 /-- Theorem `thm:infinity`: no rational number squares to `2`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "The number $2$ is not the square of a rational number." -/
 def paper_claim_infinity : Prop :=
   ¬ ∃ w : ℚ, w * w = 2
 
 /-- Theorem `thm:mod16`: for integers with `x ≡ 1, 3, 9, 11 (mod 16)`, `y² ≠ 2 F(x)`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "If $x$ and $y$ are integers with $x\equiv 1,3,9$ or $11 \pmod{16}$, then $y^2\ne 2F(x)$." -/
 def paper_claim_mod16 : Prop :=
   ∀ x y : ℤ, (x ≡ 1 [ZMOD 16] ∨ x ≡ 3 [ZMOD 16] ∨ x ≡ 9 [ZMOD 16] ∨ x ≡ 11 [ZMOD 16]) →
@@ -79,7 +82,7 @@ def paper_claim_mod16 : Prop :=
 /-- Theorem `thm:small`: for integers with `|x| ≤ 10⁴`, `y² = 2 F(x)` iff `(x, y)` is one of the
 four listed pairs.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "Let $x$ and $y$ be integers with $|x|\le 10^4$. Then $y^2=2F(x)$ if and only if $(x,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$." -/
 def paper_claim_small : Prop :=
   ∀ x y : ℤ, |x| ≤ 10 ^ 4 →
@@ -89,7 +92,7 @@ def paper_claim_small : Prop :=
 
 /-- Theorem `thm:divisible`: there are no integers `x ≥ 0`, `y` with `y² = 2 F(x)` and `x + 4 ∣ y`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "There are no integers $x\ge 0$ and $y$ with $y^2=2F(x)$ and $x+4\mid y$." -/
 def paper_claim_divisible : Prop :=
   ¬ ∃ x y : ℤ, 0 ≤ x ∧
@@ -100,7 +103,7 @@ def paper_claim_divisible : Prop :=
 `ArithmeticFunction.sigma 1`) and `p² q + 12 = r² s t`, one has `r = p + 4`, and
 `y = (p+4)(p+12)(s−t)` satisfies `y² = 2 F(p)` and `p + 4 ∣ y`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "Let $p,q,r,s,t$ be primes with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$. Then $r=p+4$, and $y=(p+4)(p+12)(s-t)$ is an integer with $y^2=2F(p)$ and $p+4\mid y$."
 @quote: "\varphi(N)=\varphi(n)+12,\qquad \sigma(N)=\sigma(n)+12 ." -/
 def paper_claim_link : Prop :=
@@ -117,7 +120,7 @@ def paper_claim_link : Prop :=
 /-- Corollary `cor:viacurve`: there are no primes `p, q, r, s, t` with the stated conditions, both
 jumps, and `p² q + 12 = r² s t`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
 @quote: "There are no primes $p,q,r,s,t$ with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$."
 @quote: "\varphi(N)=\varphi(n)+12,\qquad \sigma(N)=\sigma(n)+12 ." -/
 def paper_claim_viacurve : Prop :=
@@ -126,6 +129,31 @@ def paper_claim_viacurve : Prop :=
     (Nat.totient (p ^ 2 * q + 12) = Nat.totient (p ^ 2 * q) + 12 ∧
       ArithmeticFunction.sigma 1 (p ^ 2 * q + 12) = ArithmeticFunction.sigma 1 (p ^ 2 * q) + 12) ∧
     p ^ 2 * q + 12 = r ^ 2 * s * t
+/-- Theorem `thm:den`: for rationals `x, y` with `y² = 2 F(x)` (octic written out), every prime
+dividing the denominator of `x` is `≡ 1` or `7 (mod 8)`.
+@paper: paper/p2q-genus3-curve.tex
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
+@quote: "Let $x$ and $y$ be rational numbers with $y^2=2F(x)$. Then every prime $p$ that divides the denominator of $x$ satisfies $p\equiv 1$ or $p\equiv 7\pmod 8$."
+@quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
+def paper_claim_den : Prop :=
+  ∀ x y : ℚ,
+    y ^ 2 = 2 * (x ^ 8 + 20 * x ^ 7 + 158 * x ^ 6 + 685 * x ^ 5 + 2064 * x ^ 4 + 4836 * x ^ 3
+      + 7976 * x ^ 2 + 5760 * x - 2808) →
+    ∀ p : ℕ, p.Prime → p ∣ x.den → p ≡ 1 [MOD 8] ∨ p ≡ 7 [MOD 8]
+
+/-- Theorem `thm:bounded`: for coprime integers `a, b` with `1 ≤ b ≤ 50`, `|a| ≤ 3000`, and a
+rational `y` with `y² = 2 F(a/b)` (octic written out), `(a/b, y)` is one of the four pairs.
+@paper: paper/p2q-genus3-curve.tex
+@sha256: e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640
+@quote: "Let $a$ and $b$ be coprime integers with $1\le b\le 50$ and $|a|\le 3000$, and let $y$ be a rational number with $y^2=2F(a/b)$. Then $(a/b,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$."
+@quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
+def paper_claim_bounded : Prop :=
+  ∀ a b : ℤ, ∀ y : ℚ, IsCoprime a b → 1 ≤ b → b ≤ 50 → |a| ≤ 3000 →
+    y ^ 2 = 2 * (((a : ℚ) / b) ^ 8 + 20 * ((a : ℚ) / b) ^ 7 + 158 * ((a : ℚ) / b) ^ 6
+      + 685 * ((a : ℚ) / b) ^ 5 + 2064 * ((a : ℚ) / b) ^ 4 + 4836 * ((a : ℚ) / b) ^ 3
+      + 7976 * ((a : ℚ) / b) ^ 2 + 5760 * ((a : ℚ) / b) - 2808) →
+    (((a : ℚ) / b, y) = (-4, 92) ∨ ((a : ℚ) / b, y) = (-4, -92) ∨
+      ((a : ℚ) / b, y) = (-12, 10020) ∨ ((a : ℚ) / b, y) = (-12, -10020))
 -- END PAPER TRANSCRIPTION
 
 /-! ## Formal claims (the Lean statements, verbatim) -/
@@ -169,6 +197,15 @@ def formal_claim_viacurve : Prop :=
   ∀ p q r s t : ℕ, p.Prime → q.Prime → r.Prime → s.Prime → t.Prime → p ≠ q →
     r ≠ s → r ≠ t → s ≠ t → 5 ≤ r → 5 ≤ s → 5 ≤ t → P2qJumps.Jumps (p ^ 2 * q) →
     p ^ 2 * q + 12 ≠ r ^ 2 * s * t
+
+/-- Statement of `P2qGenus3.rational_point_den_prime`. -/
+def formal_claim_den : Prop :=
+  ∀ x y : ℚ, OnCurve x y → ∀ p : ℕ, p.Prime → p ∣ x.den → p % 8 = 1 ∨ p % 8 = 7
+
+/-- Statement of `P2qGenus3.rational_points_bounded`. -/
+def formal_claim_bounded : Prop :=
+  ∀ x y : ℚ, OnCurve x y → x.den ≤ 50 → |x.num| ≤ 3000 →
+    (x = -4 ∧ (y = 92 ∨ y = -92)) ∨ (x = -12 ∧ (y = 10020 ∨ y = -10020))
 
 /-! ## Expansion lemmas used by the correspondences -/
 
@@ -301,6 +338,69 @@ theorem intended_correspondence_viacurve : formal_claim_viacurve ↔ paper_claim
   · intro h p q r s t hp hq hr hs ht hpq hrs hrt hst hr5 hs5 ht5 hJ hN
     exact h ⟨p, q, r, s, t, hp, hq, hr, hs, ht, hpq, hrs, hrt, hst, hr5, hs5, ht5, hJ, hN⟩
 
+theorem intended_correspondence_den : formal_claim_den ↔ paper_claim_den := by
+  have e : ∀ x y : ℚ, OnCurve x y ↔ y ^ 2 = 2 * (x ^ 8 + 20 * x ^ 7 + 158 * x ^ 6 + 685 * x ^ 5
+      + 2064 * x ^ 4 + 4836 * x ^ 3 + 7976 * x ^ 2 + 5760 * x - 2808) := by
+    intro x y
+    unfold OnCurve
+    rw [F_expand_rat]
+  have m : ∀ p : ℕ, (p ≡ 1 [MOD 8] ∨ p ≡ 7 [MOD 8]) ↔ (p % 8 = 1 ∨ p % 8 = 7) := by
+    intro p
+    unfold Nat.ModEq
+    norm_num
+  unfold formal_claim_den paper_claim_den
+  constructor
+  · intro h x y hxy p hp hpx
+    rw [m]
+    exact h x y ((e x y).2 hxy) p hp hpx
+  · intro h x y hxy p hp hpx
+    rw [← m]
+    exact h x y ((e x y).1 hxy) p hp hpx
+
+theorem intended_correspondence_bounded : formal_claim_bounded ↔ paper_claim_bounded := by
+  have e : ∀ x y : ℚ, OnCurve x y ↔ y ^ 2 = 2 * (x ^ 8 + 20 * x ^ 7 + 158 * x ^ 6 + 685 * x ^ 5
+      + 2064 * x ^ 4 + 4836 * x ^ 3 + 7976 * x ^ 2 + 5760 * x - 2808) := by
+    intro x y
+    unfold OnCurve
+    rw [F_expand_rat]
+  have pts : ∀ x y : ℚ, ((x, y) = (-4, 92) ∨ (x, y) = (-4, -92) ∨ (x, y) = (-12, 10020) ∨
+      (x, y) = (-12, -10020)) ↔
+      ((x = -4 ∧ (y = 92 ∨ y = -92)) ∨ (x = -12 ∧ (y = 10020 ∨ y = -10020))) := by
+    intro x y
+    simp only [Prod.mk.injEq]
+    tauto
+  unfold formal_claim_bounded paper_claim_bounded
+  constructor
+  · intro h a b y hab hb1 hb50 ha hy
+    have hcop : Nat.Coprime a.natAbs b.natAbs := by
+      have := Int.isCoprime_iff_gcd_eq_one.1 hab
+      rwa [Int.gcd_eq_natAbs_gcd_natAbs] at this
+    have hb0 : (0 : ℤ) < b := by omega
+    have hnum : ((a : ℚ) / b).num = a := Rat.num_div_eq_of_coprime hb0 hcop
+    have hden : ((((a : ℚ) / b).den : ℕ) : ℤ) = b := Rat.den_div_eq_of_coprime hb0 hcop
+    rw [pts]
+    refine h _ y ((e _ _).2 hy) ?_ ?_
+    · have : ((((a : ℚ) / b).den : ℕ) : ℤ) ≤ 50 := by rw [hden]; exact hb50
+      exact_mod_cast this
+    · rw [hnum]; exact ha
+  · intro h x y hxy hd hn
+    have hx : x = (x.num : ℚ) / ((x.den : ℤ) : ℚ) := by
+      rw [Int.cast_natCast]; exact (Rat.num_div_den x).symm
+    have hab : IsCoprime x.num (x.den : ℤ) := by
+      rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs_gcd_natAbs, Int.natAbs_natCast]
+      exact x.reduced
+    have hy : y ^ 2 = 2 * (((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 8
+        + 20 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 7 + 158 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 6
+        + 685 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 5 + 2064 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 4
+        + 4836 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 3 + 7976 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) ^ 2
+        + 5760 * ((x.num : ℚ) / ((x.den : ℤ) : ℚ)) - 2808) := by
+      rw [← hx]; exact (e x y).1 hxy
+    have h1 : (1 : ℤ) ≤ (x.den : ℤ) := by exact_mod_cast x.den_pos
+    have h50 : (x.den : ℤ) ≤ 50 := by exact_mod_cast hd
+    have := h x.num x.den y hab h1 h50 hn hy
+    rw [← hx] at this
+    exact (pts x y).1 this
+
 /-! ## Public locked theorems -/
 
 theorem F_no_repeated_root_locked : paper_claim_sqfree :=
@@ -326,5 +426,11 @@ theorem r2st_gives_point_locked : paper_claim_link :=
 
 theorem r2st_empty_via_curve_locked : paper_claim_viacurve :=
   (intended_correspondence_viacurve).mp @P2qGenus3.r2st_empty_via_curve
+
+theorem rational_point_den_prime_locked : paper_claim_den :=
+  (intended_correspondence_den).mp @P2qGenus3.rational_point_den_prime
+
+theorem rational_points_bounded_locked : paper_claim_bounded :=
+  (intended_correspondence_bounded).mp @P2qGenus3.rational_points_bounded
 
 end P2qGenus3.Semantics

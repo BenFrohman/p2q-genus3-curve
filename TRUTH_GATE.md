@@ -15,7 +15,7 @@ pass anything. That is forbidden.
 ## The lock
 
 `P2qGenus3/Semantics.lean` holds, **for every numbered theorem or corollary of `paper/p2q-genus3-curve.tex`
-whose header names a Lean declaration** (8 entries):
+whose header names a Lean declaration** (10 entries):
 
 | id | Lean theorem | what the paper says it is |
 | :--- | :--- | :--- |
@@ -27,6 +27,8 @@ whose header names a Lean declaration** (8 entries):
 | `divisible` | `P2qGenus3.no_point_with_divisible_y` | no integer point with `x ≥ 0` and `x + 4 ∣ y` |
 | `link` | `P2qGenus3.r2st_gives_point` | a `p²q` solution with `N = r²st` gives `r = p + 4` and an integer point `(p, (p+4)(p+12)(s−t))` with `p + 4 ∣ y` |
 | `viacurve` | `P2qGenus3.r2st_empty_via_curve` | the shape `r²st` does not occur (second proof of the known `P2qJumps.r2st_empty`) |
+| `den` | `P2qGenus3.rational_point_den_prime` | every prime dividing the denominator of `x` at a rational point is `≡ 1, 7 (mod 8)` |
+| `bounded` | `P2qGenus3.rational_points_bounded` | the rational points with `den x ≤ 50`, `|num x| ≤ 3000` are the four above (kernel certificates); **not** the determination of all rational points, which stays OPEN |
 
 Each entry consists of
 

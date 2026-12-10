@@ -20,6 +20,8 @@ ENTRIES = [
     ("divisible", "P2qGenus3.no_point_with_divisible_y", "no_point_with_divisible_y_locked", "thm:divisible"),
     ("link", "P2qGenus3.r2st_gives_point", "r2st_gives_point_locked", "thm:link"),
     ("viacurve", "P2qGenus3.r2st_empty_via_curve", "r2st_empty_via_curve_locked", "cor:viacurve"),
+    ("den", "P2qGenus3.rational_point_den_prime", "rational_point_den_prime_locked", "thm:den"),
+    ("bounded", "P2qGenus3.rational_points_bounded", "rational_points_bounded_locked", "thm:bounded"),
 ]
 NOTES = {
     "sqfree": "Proved outright (explicit Bezout identity U F + V F' = D, D = 3444057633494424391675386651000). "
@@ -31,6 +33,10 @@ NOTES = {
     "divisible": "Proved outright: x + 4 | 92^2 = 8464, then the small-points certificate.",
     "link": "Proved outright from the ported P2qJumps.r2st_reduction; the jumps hypothesis is explicit on both sides.",
     "viacurve": "Proved outright: a second proof of the known P2qJumps.r2st_empty, via the curve. Not a new p^2 q case.",
+    "den": "Proved outright: c = y b^4 is an integer with c^2 = 2 Fh(a, b); mod 4 excludes p = 2, and for odd p "
+           "Mathlib's ZMod.exists_sq_eq_two_iff (second supplement). Does NOT determine the rational points.",
+    "bounded": "Proved outright for den(x) <= 50, |num(x)| <= 3000 only; kernel certificates Cert.cert_rat_0..5 "
+               "(decide +kernel, no native_decide). NOT the determination of all rational points (still OPEN).",
 }
 sha = lambda b: hashlib.sha256(b).hexdigest()
 sem = open(SEM_PATH, encoding="utf-8").read()

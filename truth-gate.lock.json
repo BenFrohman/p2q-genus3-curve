@@ -3,7 +3,7 @@
   "repo": "BenFrohman/p2q-genus3-curve",
   "toolchain": "leanprover/lean4:v4.26.0",
   "semantics": "P2qGenus3/Semantics.lean",
-  "generatedAtCommit": "1746db9c7f36071bd57293fed1815d4ef715f50d",
+  "generatedAtCommit": "3fc06fb0cbe97f0aeec09ebd442064b88fa4ad92",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -16,14 +16,14 @@
   ],
   "paper": {
     "path": "paper/p2q-genus3-curve.tex",
-    "sha256": "d6694e989ec2b11c7b538272fbc6a50aca737da6a08bb5cbc8d8459a33fa0fd9"
+    "sha256": "e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640"
   },
   "open": {
     "RationalPointsConjecture": "OPEN. Named Prop P2qGenus3.RationalPointsConjecture (Open.lean); not assumed anywhere.",
     "IntegralPointsConjecture": "OPEN. Named Prop P2qGenus3.IntegralPointsConjecture (Open.lean); not assumed anywhere.",
     "note": "Chabauty-Coleman and the Mordell-Weil rank of the Jacobian are not in Lean or Mathlib. Python search output is a heuristic only."
   },
-  "transcriptionRegionSha256": "f4dfc8b73aaba5a94b62b72d662e16ca1d700be21f8dae5274c9ed255eebf966",
+  "transcriptionRegionSha256": "5d4af220fb876abad7845d2f525dc04a9103879236aa22b96434753b8ae94c94",
   "entries": [
     {
       "id": "sqfree",
@@ -140,6 +140,36 @@
       "formalClaimSha256": "a56b48c68e7be5eff5daac6d933e0effa8b4324c0da24c8c87a34eeeae96d5c2",
       "correspondenceSha256": "f6c45911147346f25075ef1ce618271f8d15e0396b54aaa0449ffee09554494c",
       "publicTheoremSha256": "e6000df81333d89c4cabc702911da3c96723b905ad3c672d95f0d315b5e38076"
+    },
+    {
+      "id": "den",
+      "leanTheorem": "P2qGenus3.rational_point_den_prime",
+      "publicTheorem": "P2qGenus3.Semantics.rational_point_den_prime_locked",
+      "paperLabel": "thm:den",
+      "status": "Proved outright: c = y b^4 is an integer with c^2 = 2 Fh(a, b); mod 4 excludes p = 2, and for odd p Mathlib's ZMod.exists_sq_eq_two_iff (second supplement). Does NOT determine the rational points.",
+      "quotes": [
+        "Let $x$ and $y$ be rational numbers with $y^2=2F(x)$. Then every prime $p$ that divides the denominator of $x$ satisfies $p\\equiv 1$ or $p\\equiv 7\\pmod 8$.",
+        "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808"
+      ],
+      "paperClaimSha256": "f36ad166370597bdef25ef8be5aa15e918cde11b85d2363ecceae91fe02d8e76",
+      "formalClaimSha256": "74059ff95bf97a5d2abb381782172ed77c00f402483cef281bf5a942ddc02c53",
+      "correspondenceSha256": "0d455b6c2d45a95213c6831063defc1234b1d630e5a3cfc678e8868e95d2f52f",
+      "publicTheoremSha256": "ef4901b69bea6e6b17dca2b0e58a436a371c9fe7c7ac78b32aef6b859a9d539c"
+    },
+    {
+      "id": "bounded",
+      "leanTheorem": "P2qGenus3.rational_points_bounded",
+      "publicTheorem": "P2qGenus3.Semantics.rational_points_bounded_locked",
+      "paperLabel": "thm:bounded",
+      "status": "Proved outright for den(x) <= 50, |num(x)| <= 3000 only; kernel certificates Cert.cert_rat_0..5 (decide +kernel, no native_decide). NOT the determination of all rational points (still OPEN).",
+      "quotes": [
+        "Let $a$ and $b$ be coprime integers with $1\\le b\\le 50$ and $|a|\\le 3000$, and let $y$ be a rational number with $y^2=2F(a/b)$. Then $(a/b,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$.",
+        "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808"
+      ],
+      "paperClaimSha256": "de20dfa1d30d889e6a71b3d256e9c2f1b434e0006378463e953883d9058cc46f",
+      "formalClaimSha256": "9450fa139ef2b5a0f3f141d45aa29e4254abd3733b48d9f8532409eadf51259f",
+      "correspondenceSha256": "5c65c13b041a7b368721cc9396c022bb697a94f86d70926c053b0820bae35a74",
+      "publicTheoremSha256": "ad7c4cdf79d7bcf5182fabe99b7e652c13970edb06253c9d53b92bb392444fed"
     }
   ]
 }

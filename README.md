@@ -37,6 +37,8 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `admit`
 | no integer point with `x ≥ 0` has `x + 4 ∣ y` | `no_point_with_divisible_y` |
 | a `p²q` solution with `N = r²st` gives `r = p + 4` and the integer point `(p, (p+4)(p+12)(s−t))`, with `p + 4 ∣ y` | `r2st_gives_point` |
 | hence the shape `N = r²st` does not occur (a second proof of the known `P2qJumps.r2st_empty`) | `r2st_empty_via_curve` |
+| at a rational point, every prime dividing the denominator of `x` is `≡ 1` or `7 (mod 8)` (so the denominator is odd) | `rational_point_den_prime` |
+| the rational points with denominator `≤ 50` and `|numerator| ≤ 3000` are exactly the four above (kernel certificates, `decide +kernel`) | `rational_points_bounded`, `Cert.cert_rat_0` … `Cert.cert_rat_5` |
 
 Each of these is locked by the Truth Gate (`P2qGenus3/Semantics.lean`, `truth-gate.lock.json`, see
 [TRUTH_GATE.md](TRUTH_GATE.md)). The transcriptions are **pending the author's approval**.
@@ -48,8 +50,15 @@ Each of these is locked by the Truth Gate (`P2qGenus3/Semantics.lean`, `truth-ga
 
 Both are named `Prop`s in `P2qGenus3/Open.lean`; nothing assumes them. A proof would need the Mordell–Weil
 rank of the Jacobian of `C` (an abelian threefold) and Chabauty–Coleman methods, none of which is in Lean or
-Mathlib. A Python search (`|a| ≤ 1500`, `b ≤ 149` for `x = a/b`) found no other rational points; that is a
-heuristic, not a proof.
+Mathlib. A Python search (`|a| ≤ 1500`, `b ≤ 149` for `x = a/b`) and PARI/GP's `hyperellratpoints` up to
+height `10⁵` found no other rational points; that is a heuristic, not a proof.
+
+Exploratory PARI/GP computations (not proofs, not used in Lean; see the paper, Section "What is open"):
+the Galois group of `F` is `S₈`, so `J(ℚ)[2] = 0` and `C` has no automorphism over `ℚ` besides the
+hyperelliptic involution (no elliptic or genus-2 quotient over `ℚ`); the class of `(−12, 10020) − (−4, 92)` is
+not in `2J(ℚ)`, so the Mordell–Weil rank is at least 1; a fake 2-Selmer computation with sampled local images
+has dimension 1, suggesting rank 1 or 2 (< genus 3, so Chabauty–Coleman would apply in principle). The upper
+bound is not rigorous.
 
 The genus of `C` is 3 because `F` is squarefree of degree 8; the genus formula itself is classical and not
 formalized. The curve has no bearing on the question of a polynomial bijection `ℚ × ℚ → ℚ`.
@@ -60,6 +69,7 @@ formalized. The curve has no bearing on the question of a polynomial bijection `
 * `P2qGenus3/Cert.lean`: the kernel certificate for `|x| ≤ 10⁴`.
 * `P2qGenus3/Points.lean`: points, points at infinity, the mod-16 obstruction, small points, the divisibility lemma.
 * `P2qGenus3/Link.lean`: the link with the `p² q` problem.
+* `P2qGenus3/RationalPoints.lean`: denominators of rational points and the bounded-height kernel certificate.
 * `P2qGenus3/Open.lean`: the open statements (definitions only).
 * `P2qGenus3/Semantics.lean`: the Truth Gate lock.
 * `P2qGenus3/Ported/`: `Jumps`, `Arith`, `Q_neg_positivity`, `R2ST` from `p2q-jumps-lean` (merge `8ba86d5`).
