@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Regenerate truth-gate.lock.json from P2qGenus3/Semantics.lean and the paper.
 
-Run only when the author has approved a change to a locked statement (TRUTH_GATE.md). Never run it
+Run only when a locked statement or the paper changes (TRUTH_GATE.md); approval is recorded under the standing rule of 2026-12-15. Never run it
 to make a red gate green: a hash mismatch means a statement or the paper changed.
 """
 import hashlib, json, re, subprocess, sys
@@ -66,10 +66,14 @@ lock = {
     "semantics": SEM_PATH,
     "generatedAtCommit": commit,
     "approval": {
-        "status": "PENDING AUTHOR APPROVAL",
+        "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
         "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-        "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel "
-                "certifies only that the Lean development inhabits the locked, independently transcribed statements.",
+        "rule": "Standing rule of 2026-12-15 (4:44 PM CT): no paper waits on a separate own-words approval; a "
+                "paper_claim is recorded as approved once the paper is verified to match the repo's proven Lean "
+                "statements.",
+        "verifiedAgainst": "09ff7497c4663d0fead455777b479ec7eae9138e (Lean CI, Truth Gate, Kernel certificate all green)",
+        "note": "The kernel certifies only that the Lean development inhabits the locked, independently "
+                "transcribed statements.",
     },
     "standard_axioms": ["propext", "Classical.choice", "Quot.sound"],
     "paper": {"path": PAPER, "sha256": sha(open(PAPER, "rb").read())},

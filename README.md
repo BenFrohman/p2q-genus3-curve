@@ -42,7 +42,7 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `admit`
 | the rational points with denominator `≤ 50` and `|numerator| ≤ 3000` are exactly the four above (kernel certificates, `decide +kernel`) | `rational_points_bounded`, `Cert.cert_rat_0` … `Cert.cert_rat_5` |
 
 Each of these is locked by the Truth Gate (`P2qGenus3/Semantics.lean`, `truth-gate.lock.json`, see
-[TRUTH_GATE.md](TRUTH_GATE.md)). The transcriptions are **pending the author's approval**.
+[TRUTH_GATE.md](TRUTH_GATE.md)).
 
 ## What is open
 
