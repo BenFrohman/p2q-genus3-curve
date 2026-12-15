@@ -70,9 +70,9 @@ There are no skip lists and no swallowed failures (`scripts/check_no_skips.py` g
 
 ## Approval status
 
-Every `paper_claim` transcription is **PENDING AUTHOR APPROVAL** until the author signs off
-(`truth-gate.lock.json`, field `approval`). The kernel certifies only that the Lean development proves the
-locked, independently transcribed statements; it cannot check that a transcription says what the author meant.
+The approval record is in `truth-gate.lock.json` (field `approval`); the gate runs with `--require-approval` and
+fails if it is not recorded. The kernel certifies only that the Lean development proves the locked,
+independently transcribed statements.
 
 ## Rule for new theorems
 

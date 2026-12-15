@@ -13,6 +13,8 @@
 #  * no sorry/admit/native_decide/axiom; lake build passes; only standard axioms are used.
 # Never edit Semantics.lean or the lock to make this pass. Exit 0 = pass, 1 = reject.
 set -uo pipefail
+REQUIRE_APPROVAL=0
+[ "${1:-}" = "--require-approval" ] && REQUIRE_APPROVAL=1
 cd "$(dirname "$0")/.."
 reject() { echo "TRUTH GATE: REJECT $1"; exit 1; }
 stage() { echo "== $1"; }
@@ -98,6 +100,17 @@ print("static checks: PASS (%d entries; %d Lean-named theorems stated in the pap
 print("paper sha256: " + paper["sha256"])
 print("approval status: " + lock["approval"]["status"])
 PY
+
+if [ "$REQUIRE_APPROVAL" = 1 ]; then
+  stage "require-approval: the lock must record an approval"
+  python3 - "$LOCK" <<'PY2' || reject approval-not-recorded
+import json, sys
+st = json.load(open(sys.argv[1], encoding="utf-8"))["approval"]["status"]
+if not st.startswith("APPROVED"):
+    print("approval status is not APPROVED: " + st); sys.exit(1)
+print("approval recorded: " + st)
+PY2
+fi
 
 stage "scan: sorry / admit / native_decide / axiom in every tracked .lean file (comment-aware)"
 python3 certificates/tools/sorry_scan.py || reject forbidden-token

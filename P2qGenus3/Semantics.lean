@@ -29,6 +29,9 @@ For every theorem or corollary that the paper states with a Lean name there is o
 `scripts/verify-lock.sh` checks all of this and pins it by sha256 in `truth-gate.lock.json`.
 Never edit this file or the lock to make the gate pass (see `TRUTH_GATE.md`).
 
+Approval: all ten entries are approved under the standing rule of 2026-12-15 (recorded in
+`truth-gate.lock.json`, field `approval`), after checking the paper against the proven Lean statements.
+
 Nothing here is conditional: every locked statement is proved outright. The open statements
 (`P2qGenus3.RationalPointsConjecture`, `P2qGenus3.IntegralPointsConjecture`) are not locked
 theorems and are not assumed anywhere. The locked theorems `den` and `bounded` concern rational

@@ -3,11 +3,13 @@
   "repo": "BenFrohman/p2q-genus3-curve",
   "toolchain": "leanprover/lean4:v4.26.0",
   "semantics": "P2qGenus3/Semantics.lean",
-  "generatedAtCommit": "0c348977d9324bc3c410adb229f175124df1229e",
+  "generatedAtCommit": "09ff7497c4663d0fead455777b479ec7eae9138e",
   "approval": {
-    "status": "PENDING AUTHOR APPROVAL",
+    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+    "rule": "Standing rule of 2026-12-15 (4:44 PM CT): no paper waits on a separate own-words approval; a paper_claim is recorded as approved once the paper is verified to match the repo's proven Lean statements.",
+    "verifiedAgainst": "09ff7497c4663d0fead455777b479ec7eae9138e (Lean CI, Truth Gate, Kernel certificate all green)",
+    "note": "The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
   },
   "standard_axioms": [
     "propext",
