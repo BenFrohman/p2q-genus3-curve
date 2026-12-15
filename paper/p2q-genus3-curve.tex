@@ -11,6 +11,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \sloppy
 \emergencystretch=3em
+\newcommand{\zenodoDOI}{10.5281/zenodo.25224128}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 
@@ -18,13 +19,13 @@
 \author{Benjamin Stanley Frohman\\
 Independent Researcher, Texas, United States\\
 ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
-\date{December 2026}
+\date{December 14, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In the problem of simultaneous totient and divisor-sum jumps of length $12$ for $n=p^2q$, the factor shape $N=n+12=r^2st$ forces $r=p+4$ and makes $2F(p)$ a perfect square, where $F$ is an explicit octic. This note studies the hyperelliptic curve $C\colon y^2=2F(x)$ on its own. We prove in Lean~4 (Mathlib), with the standard axioms only, that $F$ is squarefree, that $(-4,\pm 92)$ and $(-12,\pm 10020)$ lie on $C$, that the points at infinity of $C$ are not rational, a congruence obstruction modulo $16$, that these four points are the only integer points with $|x|\le 10^4$, and that no integer point with $x\ge 0$ has $x+4\mid y$. The last fact gives a second proof that the shape $r^2st$ does not occur. For rational points we prove that every prime dividing the denominator of $x$ is $\equiv\pm 1\pmod 8$, and that the four points are the only rational points with denominator at most $50$ and numerator of absolute value at most $3000$. The determination of all rational points of $C$ remains open: it would need the Mordell--Weil rank of the Jacobian and Chabauty--Coleman methods, which are not in Lean or Mathlib. The curve has no bearing on the question of a polynomial bijection $\Q\times\Q\to\Q$.
+In the problem of simultaneous totient and divisor-sum jumps of length $12$ for $n=p^2q$, the factor shape $N=n+12=r^2st$ forces $r=p+4$ and makes $2F(p)$ a perfect square, where $F$ is an explicit octic. This note studies the hyperelliptic curve $C\colon y^2=2F(x)$ on its own. We prove in Lean~4 (Mathlib), with the standard axioms only, that $F$ and $F'$ have no common complex zero (so $F$ has no repeated root), that $(-4,\pm 92)$ and $(-12,\pm 10020)$ lie on $C$, that $2$ is not a rational square (so the points at infinity of $C$ are not rational), a congruence obstruction modulo $16$, that these four points are the only integer points with $|x|\le 10^4$, and that no integer point with $x\ge 0$ has $x+4\mid y$. The last fact gives a second proof that the shape $r^2st$ does not occur. For rational points we prove that every prime dividing the denominator of $x$ is $\equiv\pm 1\pmod 8$, and that the four points are the only rational points with denominator at most $50$ and numerator of absolute value at most $3000$. The determination of all rational points of $C$ remains open: it would need the Mordell--Weil rank of the Jacobian and Chabauty--Coleman methods, which are not in Lean or Mathlib. The curve has no bearing on the question of a polynomial bijection $\Q\times\Q\to\Q$.
 \end{abstract}
 
 \section{Origin of the curve}
@@ -42,7 +43,7 @@ where
 \[
 F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808 .
 \]
-In Lean this octic is \lean{P2qJumps.F8} (\path{P2qJumps/R2ST.lean}), and the theorem \lean{P2qJumps.r2st_reduction} proves: if $N=r^2st$ with pairwise distinct primes $r,s,t\ge 5$, then $r=p+4$ and $(p+4)^2(p+12)^2(s-t)^2=2F(p)$. The present repository ports that file, \path{P2qJumps/Arith.lean} and \path{P2qJumps/Q_neg_positivity.lean} verbatim, and the definition \lean{P2qJumps.Jumps} from \path{P2qJumps/Statement.lean}, with the same toolchain (Lean v4.26.0, Mathlib v4.26.0). The curve of this note is
+In Lean this octic is \lean{P2qJumps.F8} (\path{P2qJumps/R2ST.lean}), and the theorem \lean{P2qJumps.r2st_reduction} proves: if $N=r^2st$ with pairwise distinct primes $r,s,t\ge 5$, then $r=p+4$ and $(p+4)^2(p+12)^2(s-t)^2=2F(p)$. The present repository ports that file, \path{P2qJumps/Arith.lean} and \path{P2qJumps/Q_neg_positivity.lean} verbatim, and the definition \lean{P2qJumps.Jumps} from \path{P2qJumps/Statement.lean}, with only the \texttt{import} paths changed and with the same toolchain (Lean v4.26.0, Mathlib v4.26.0). The curve of this note is
 \[
 C\colon\quad y^2=2F(x).
 \]
@@ -167,10 +168,10 @@ The affine rational points of $C$ are exactly $(-4,\pm 92)$ and $(-12,\pm 10020)
 
 In Lean this is the definition \lean{P2qGenus3.RationalPointsConjecture}; the integral version is \lean{P2qGenus3.IntegralPointsConjecture}, and \lean{P2qGenus3.integral_of_rational} proves that the first implies the second. Both are open. Nothing in the repository assumes either one, and the repository declares no axiom.
 
-A proof of Conjecture~\ref{conj:rational} would go through the Jacobian $J$ of $C$, an abelian threefold. If the Mordell--Weil rank of $J(\Q)$ is at most $2$, i.e.\ less than the genus, the Chabauty--Coleman method gives an explicit upper bound for the number of rational points, and in favourable cases this bound, possibly combined with a Mordell--Weil sieve, determines $C(\Q)$. If the rank is $3$ or more, the classical method does not apply. No Chabauty--Coleman computation has been carried out for this note, and none of the required theory (Jacobians of curves of higher genus, $p$-adic integration, Mordell--Weil groups of abelian varieties) is available in Lean or Mathlib.
+A proof of Conjecture~\ref{conj:rational} would go through the Jacobian $J$ of $C$, an abelian threefold. If the Mordell--Weil rank of $J(\Q)$ is at most $2$, i.e.\ less than the genus, the Chabauty--Coleman method \cite{Chabauty1941,Coleman1985} gives an explicit upper bound for the number of rational points, and in favourable cases this bound, possibly combined with a Mordell--Weil sieve, determines $C(\Q)$. If the rank is $3$ or more, the classical method does not apply. No Chabauty--Coleman computation has been carried out for this note, and none of the required theory (Jacobians of curves of higher genus, $p$-adic integration, Mordell--Weil groups of abelian varieties) is available in Lean or Mathlib.
 
 \begin{remark}[Computations in PARI/GP, not proofs]
-The following was computed in PARI/GP~2.17 and is not kernel-checked; none of it is used in any Lean proof. The Galois group of $F$ over $\Q$ is $S_8$. Hence $J(\Q)[2]=0$, and the only automorphisms of $C$ defined over $\Q$ are the identity and the hyperelliptic involution, so $C$ has no quotient curve over $\Q$ of smaller positive genus to map to (in particular no elliptic quotient over $\Q$). The field $K=\Q[T]/(F)$ has class number $1$ (under GRH, as computed by \texttt{bnfinit}). The class of $(-12-T)/(-4-T)$ is non-trivial in $K^\times/K^{\times 2}\Q^\times$; under the descent map this means that the divisor class $(-12,10020)-(-4,92)$ is not in $2J(\Q)$, so, as $J(\Q)[2]=0$, it has infinite order and the Mordell--Weil rank of $J(\Q)$ is at least $1$. A fake $2$-Selmer computation in the sense of Poonen--Schaefer and Stoll, with the local images at $2,3,5,11,23,167,541,1452874434098623$ and $\infty$ found by random sampling of local points, gave a group of dimension $1$, spanned by that class. This suggests that the rank is $1$ or $2$, i.e.\ less than the genus, so that Chabauty--Coleman would apply in principle; because the local images were found by sampling, this upper bound is not rigorous.
+The following was computed in PARI/GP~2.17 \cite{PARI} and is not kernel-checked; none of it is used in any Lean proof. The Galois group of $F$ over $\Q$ is $S_8$. Hence $J(\Q)[2]=0$, and the only automorphisms of $C$ defined over $\Q$ are the identity and the hyperelliptic involution, so $C$ has no quotient curve over $\Q$ of smaller positive genus to map to (in particular no elliptic quotient over $\Q$). The field $K=\Q[T]/(F)$ has class number $1$ (under GRH, as computed by \texttt{bnfinit}). The class of $(-12-T)/(-4-T)$ is non-trivial in $K^\times/K^{\times 2}\Q^\times$; under the descent map this means that the divisor class $(-12,10020)-(-4,92)$ is not in $2J(\Q)$, so, as $J(\Q)[2]=0$, it has infinite order and the Mordell--Weil rank of $J(\Q)$ is at least $1$. A fake $2$-Selmer computation in the sense of Poonen--Schaefer and Stoll \cite{PoonenSchaefer1997,Stoll2001}, with the local images at $2,3,5,11,23,167,541,1452874434098623$ and $\infty$ found by random sampling of local points, gave a group of dimension $1$, spanned by that class. This suggests that the rank is $1$ or $2$, i.e.\ less than the genus, so that Chabauty--Coleman would apply in principle; because the local images were found by sampling, this upper bound is not rigorous.
 \end{remark}
 
 \begin{remark}[Heuristic search, not a proof]
@@ -182,16 +183,43 @@ A Python search over $x=a/b$ in lowest terms with $|a|\le 1500$ and $1\le b\le 1
 
 It is an open question whether there is a polynomial $f\in\Q[x,y]$ that induces a bijection $\Q\times\Q\to\Q$. That question is about polynomial maps of the whole plane. The curve $C$ is one fixed curve, and its rational points do not determine or constrain which polynomial maps $\Q\times\Q\to\Q$ are bijective. Neither the results above nor a full determination of $C(\Q)$ would bear on that question.
 
-\section{Verification}
+\section{Verification and reproducibility}
 \label{sec:verification}
 
-All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}, toolchain \texttt{leanprover/lean4:v4.26.0}, Mathlib \texttt{v4.26.0}. Each numbered theorem and the corollary are locked by the Truth Gate: an independent Lean transcription of the statement (\texttt{paper\_claim}), the Lean statement (\texttt{formal\_claim}), and a proof of their equivalence (\texttt{intended\_correspondence}), with the sha256 of this file. Every locked theorem depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry} and no \texttt{native\_decide}, as reported by the continuous-integration runs. To rebuild:
+All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}. This paper describes the commit \texttt{0c348977d9324bc3c410adb229f175124df1229e} (branch \texttt{main}), with toolchain \texttt{leanprover/lean4:v4.26.0} and Mathlib \texttt{v4.26.0} (revision \texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}, as pinned in \texttt{lake-manifest.json}).
+
+\paragraph{What the continuous-integration runs report.} On that commit, GitHub Actions run 48468114158 (\texttt{Lean CI}) completed \texttt{lake build} (3072 jobs) and the standard-axioms check, and run 48468114215 (\texttt{Kernel certificate}, artifact 16367964342) rebuilt the development, scanned every tracked \texttt{.lean} file, and listed the axioms of every theorem in the twelve built modules. All 92 theorem entries in that list (the 87 theorems and lemmas written in the source, and 5 equation lemmas that Lean generates automatically) depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or on no axiom at all. There is no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or user-declared \texttt{axiom}, and \texttt{lean4checker} (tag v4.26.0) replays all 12 modules through the kernel without failure. The two kernel certificates \lean{P2qGenus3.Cert.cert_points} and \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} are evaluated by kernel reduction (\texttt{decide +kernel}) only.
+
+\paragraph{How to reproduce.} Install \href{https://github.com/leanprover/elan}{elan}, then:
 \begin{verbatim}
 git clone https://github.com/BenFrohman/p2q-genus3-curve
-cd p2q-genus3-curve && lake exe cache get && lake build
+cd p2q-genus3-curve
+git checkout 0c348977d9324bc3c410adb229f175124df1229e
+cat lean-toolchain
+lake exe cache get
+lake build
+lake env lean scripts/AxiomCheck.lean
+python3 certificates/tools/sorry_scan.py
 \end{verbatim}
-The kernel checks that the Lean development proves the locked statements. Whether each transcription says what the English sentence means is a separate check, for the author or an independent reader.
+The command \texttt{lake build} must finish without error; \texttt{AxiomCheck.lean} prints the axioms of every public theorem, each of which must be a subset of \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; and the scan must report 0 hits. The CI logs and the kernel-certificate artifact are those of the runs cited above.
+
+\paragraph{What the kernel does and does not check.} The kernel checks that the Lean development proves the Lean statements named in the theorem headers. That the English sentence of each theorem says the same as its Lean statement is a separate check, which a reader can make by comparing the two. The determination of all rational points of $C$ is not proved and is not claimed.
+
+\paragraph{Archived record.} Zenodo: \href{https://doi.org/\zenodoDOI}{doi:\zenodoDOI}.
+
+\paragraph{Use of AI.} Grok AI assisted with scaffolding and collaboration on the Lean development and on this manuscript. Grok is not an author or co-author; Benjamin Stanley Frohman is the sole author and is responsible for the content.
 
 \paragraph{License.} This paper is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The Lean code is licensed under the Apache License 2.0.
+
+\begin{thebibliography}{9}
+\bibitem{Chabauty1941} C.~Chabauty, \emph{Sur les points rationnels des courbes alg\'ebriques de genre sup\'erieur \`a l'unit\'e}, C.~R.\ Acad.\ Sci.\ Paris \textbf{212} (1941), 882--885.
+\bibitem{Coleman1985} R.~F.~Coleman, \emph{Effective Chabauty}, Duke Math.\ J.\ \textbf{52} (1985), no.~3, 765--770.
+\bibitem{PoonenSchaefer1997} B.~Poonen and E.~F.~Schaefer, \emph{Explicit descent for Jacobians of cyclic covers of the projective line}, J.\ reine angew.\ Math.\ \textbf{488} (1997), 141--188.
+\bibitem{Stoll2001} M.~Stoll, \emph{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith.\ \textbf{98} (2001), no.~3, 245--277.
+\bibitem{PARI} The PARI~Group, \emph{PARI/GP}, version 2.17, Univ.\ Bordeaux, \url{https://pari.math.u-bordeaux.fr/}.
+\end{thebibliography}
+
+\bigskip
+\noindent\textcopyright{} 2026 Benjamin Stanley Frohman. Paper licensed under CC BY 4.0; Lean source under Apache-2.0. Preprint, version 1, published 14 December 2026. Zenodo DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}.
 
 \end{document}
