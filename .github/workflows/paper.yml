@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # 2026-12-09T00:00:00Z. Fixed, so the PDF (creation date, ids) is byte-reproducible.
-      SOURCE_DATE_EPOCH: "1796774400"
+      # 2026-12-15T12:00:00Z. Fixed, so the PDF (creation date, ids) is byte-reproducible.
+      SOURCE_DATE_EPOCH: "1797336000"
       TECTONIC_VERSION: "0.15.0"
       TECTONIC_SHA256: "dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
     steps:
