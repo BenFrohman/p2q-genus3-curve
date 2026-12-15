@@ -7,6 +7,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25224128-blue.svg)](https://doi.org/10.5281/zenodo.25224128)
 
 **Benjamin Stanley Frohman**, Independent Researcher, Texas, United States
 ([ORCID 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)).
@@ -20,7 +21,7 @@ which comes from the line `r = p + 4` of the `p² q` jump problem
 [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)). There, if `n = p² q` satisfies
 `φ(n+12) = φ(n) + 12` and `σ(n+12) = σ(n) + 12` and `n + 12 = r² s t` (pairwise distinct primes `r, s, t ≥ 5`),
 then `r = p + 4` and `(p+4)² (p+12)² (s−t)² = 2 F(p)` (`P2qJumps.r2st_reduction`, `P2qJumps.F8`,
-`P2qJumps/R2ST.lean`; ported here verbatim in `P2qGenus3/Ported/`).
+`P2qJumps/R2ST.lean`; `Arith`, `Q_neg_positivity` and `R2ST` are ported into `P2qGenus3/Ported/` with only import paths changed (plus a provenance note in each docstring); `Ported/Statement.lean` contains only the definition `Jumps`).
 
 Toolchain: `leanprover/lean4:v4.26.0`, Mathlib `v4.26.0` (the same as `p2q-jumps-lean`).
 Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `admit`, no `native_decide`, no `axiom`.
@@ -72,7 +73,7 @@ formalized. The curve has no bearing on the question of a polynomial bijection `
 * `P2qGenus3/RationalPoints.lean`: denominators of rational points and the bounded-height kernel certificate.
 * `P2qGenus3/Open.lean`: the open statements (definitions only).
 * `P2qGenus3/Semantics.lean`: the Truth Gate lock.
-* `P2qGenus3/Ported/`: `Jumps`, `Arith`, `Q_neg_positivity`, `R2ST` from `p2q-jumps-lean` (merge `8ba86d5`).
+* `P2qGenus3/Ported/`: `Statement` (the definition `Jumps` only), `Arith`, `Q_neg_positivity`, `R2ST` from `p2q-jumps-lean` (merge `8ba86d5`).
 * `paper/p2q-genus3-curve.tex`: the paper (built by the `Paper PDF` workflow with Tectonic).
 
 ## Build
@@ -87,3 +88,5 @@ CI is authoritative: `Lean CI` (build and standard axioms), `Truth Gate`, `Kerne
 
 Lean code: [Apache-2.0](LICENSE). Paper: [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) and
 [CITATION.cff](CITATION.cff); please cite this repository if you use it.
+
+Cite as: Benjamin Stanley Frohman, *The genus-3 curve y² = 2F(x) from the line r = p + 4 of the p² q jump problem* (paper and Lean 4 formalization), Zenodo, 2026, DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128).

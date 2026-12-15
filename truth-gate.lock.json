@@ -3,7 +3,7 @@
   "repo": "BenFrohman/p2q-genus3-curve",
   "toolchain": "leanprover/lean4:v4.26.0",
   "semantics": "P2qGenus3/Semantics.lean",
-  "generatedAtCommit": "3fc06fb0cbe97f0aeec09ebd442064b88fa4ad92",
+  "generatedAtCommit": "0c348977d9324bc3c410adb229f175124df1229e",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -16,14 +16,14 @@
   ],
   "paper": {
     "path": "paper/p2q-genus3-curve.tex",
-    "sha256": "e7db235afa3ada89d32ecfd9f0bff48f44067301f399eece02fdae8ecd058640"
+    "sha256": "b35d891934416eb316340393949d2b5e48337393c9d41de920f2bdafc31909bb"
   },
   "open": {
     "RationalPointsConjecture": "OPEN. Named Prop P2qGenus3.RationalPointsConjecture (Open.lean); not assumed anywhere.",
     "IntegralPointsConjecture": "OPEN. Named Prop P2qGenus3.IntegralPointsConjecture (Open.lean); not assumed anywhere.",
     "note": "Chabauty-Coleman and the Mordell-Weil rank of the Jacobian are not in Lean or Mathlib. Python search output is a heuristic only."
   },
-  "transcriptionRegionSha256": "5d4af220fb876abad7845d2f525dc04a9103879236aa22b96434753b8ae94c94",
+  "transcriptionRegionSha256": "406754bed696ee8762df627e0e01966e245f9609a75ea5c162616e2269f49017",
   "entries": [
     {
       "id": "sqfree",
