@@ -11,9 +11,10 @@ License (CC-BY-4.0; see paper/LICENSE).
 The files in P2qGenus3/Ported/ are ported from BenFrohman/p2q-jumps-lean (merge 8ba86d5),
 by the same author, under the same license.
 
-If you use this work, please cite the published Zenodo record (version DOI 10.5281/zenodo.25224128,
-  https://zenodo.org/records/25224128, published 15 December 2026; concept DOI
-  10.5281/zenodo.25224127) and the repository with its exact commit:
+If you use this work, please cite the published Zenodo record, version 1.0.1 (version DOI
+  10.5281/zenodo.25262063, https://zenodo.org/records/25262063, published 15 December 2026;
+  concept DOI 10.5281/zenodo.25224127; the earlier v1.0 record is 10.5281/zenodo.25224128)
+  and the repository with its exact commit:
   Benjamin Stanley Frohman, "The genus-3 curve y^2 = 2F(x) from the line r = p + 4 of the
   p^2 q jump problem: what Lean checks and what is open",
-  https://doi.org/10.5281/zenodo.25224128 ; https://github.com/BenFrohman/p2q-genus3-curve (see CITATION.cff).
+  https://doi.org/10.5281/zenodo.25262063 ; https://github.com/BenFrohman/p2q-genus3-curve (see CITATION.cff).

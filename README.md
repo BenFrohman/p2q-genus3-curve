@@ -7,7 +7,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25224128-blue.svg)](https://doi.org/10.5281/zenodo.25224128)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25262063-blue.svg)](https://doi.org/10.5281/zenodo.25262063)
 
 **Benjamin Stanley Frohman**, Independent Researcher, Texas, United States
 ([ORCID 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)).
@@ -89,8 +89,23 @@ CI is authoritative: `Lean CI` (build and standard axioms), `Truth Gate`, `Kerne
 Lean code: [Apache-2.0](LICENSE). Paper: [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) and
 [CITATION.cff](CITATION.cff); please cite this repository if you use it.
 
-**Cite this version:** Benjamin Stanley Frohman, *The genus-3 curve y² = 2F(x) from the line r = p + 4 of the p² q jump problem* (paper and Lean 4 formalization), Zenodo, 15 December 2026, DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128). Concept DOI (all versions): [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127). Source: https://github.com/BenFrohman/p2q-genus3-curve, archived commit \`207cc87\` (also cite the exact commit you use).
+**Cite this version (v1.0.1):** Benjamin Stanley Frohman, *The genus-3 curve y² = 2F(x) from the line r = p + 4 of the p² q jump problem* (paper and Lean 4 formalization), version 1.0.1, Zenodo, 15 December 2026, DOI [10.5281/zenodo.25262063](https://doi.org/10.5281/zenodo.25262063). Concept DOI (all versions): [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127). Source: https://github.com/BenFrohman/p2q-genus3-curve, commit `ea388ed` (also cite the exact commit you use).
+
+BibTeX:
+
+```bibtex
+@misc{frohman2026genus3curve,
+  author       = {Frohman, Benjamin Stanley},
+  title        = {The genus-3 curve y^2 = 2F(x) from the line r = p + 4 of the p^2 q jump problem: what Lean checks and what is open},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25262063},
+  url          = {https://doi.org/10.5281/zenodo.25262063}
+}
+```
 
 ## Archival note
 
-This work is published on Zenodo at [https://zenodo.org/records/25224128](https://zenodo.org/records/25224128) (version DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128), concept DOI [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127)), published 15 December 2026. The deposited source archive \`p2q-genus3-curve-207cc87.tar.gz\` is built from commit \`207cc87\` (the merge of pull request #5), together with the paper, the CI logs and the kernel certificate of that commit.
+This work is published on Zenodo at [https://zenodo.org/records/25262063](https://zenodo.org/records/25262063), version 1.0.1 (version DOI [10.5281/zenodo.25262063](https://doi.org/10.5281/zenodo.25262063), concept DOI [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127)), published 15 December 2026. It is a new version of the earlier v1.0 record [25224128](https://zenodo.org/records/25224128) (DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128)). The deposited source archive `p2q-genus3-curve-ea388ed.tar.gz` is built from commit `ea388ed` (the merge of pull request #8), together with the paper, the CI logs and the kernel certificate of that commit. The paper's Verification section cites commit `207cc87`; the Lean sources at `ea388ed` differ from `207cc87` only in the ten `@sha256` paper-pin lines in doc comments of `P2qGenus3/Semantics.lean`.
