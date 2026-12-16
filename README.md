@@ -89,4 +89,8 @@ CI is authoritative: `Lean CI` (build and standard axioms), `Truth Gate`, `Kerne
 Lean code: [Apache-2.0](LICENSE). Paper: [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) and
 [CITATION.cff](CITATION.cff); please cite this repository if you use it.
 
-Cite as: Benjamin Stanley Frohman, *The genus-3 curve y² = 2F(x) from the line r = p + 4 of the p² q jump problem* (paper and Lean 4 formalization), Zenodo, 2026, DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128).
+**Cite this version:** Benjamin Stanley Frohman, *The genus-3 curve y² = 2F(x) from the line r = p + 4 of the p² q jump problem* (paper and Lean 4 formalization), Zenodo, 15 December 2026, DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128). Concept DOI (all versions): [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127). Source: https://github.com/BenFrohman/p2q-genus3-curve, archived commit \`207cc87\` (also cite the exact commit you use).
+
+## Archival note
+
+This work is published on Zenodo at [https://zenodo.org/records/25224128](https://zenodo.org/records/25224128) (version DOI [10.5281/zenodo.25224128](https://doi.org/10.5281/zenodo.25224128), concept DOI [10.5281/zenodo.25224127](https://doi.org/10.5281/zenodo.25224127)), published 15 December 2026. The deposited source archive \`p2q-genus3-curve-207cc87.tar.gz\` is built from commit \`207cc87\` (the merge of pull request #5), together with the paper, the CI logs and the kernel certificate of that commit.
