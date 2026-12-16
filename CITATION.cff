@@ -11,6 +11,7 @@ authors:
 license: Apache-2.0
 doi: "10.5281/zenodo.25224128"
 date-released: "2026-12-15"
+version: "1.0.1"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25224128"

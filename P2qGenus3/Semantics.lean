@@ -45,7 +45,7 @@ namespace P2qGenus3.Semantics
 /-- Theorem `thm:sqfree`: the octic and its derivative (both written out as in the paper) have no
 common complex zero.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "The polynomial $F$ and its derivative $F'(x)=8x^7+140x^6+948x^5+3425x^4+8256x^3+14508x^2+15952x+5760$ have no common complex zero."
 @quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
 def paper_claim_sqfree : Prop :=
@@ -58,7 +58,7 @@ def paper_claim_sqfree : Prop :=
 /-- Theorem `thm:points`: each of the four listed pairs `(x, y)` of rationals satisfies
 `y² = 2 F(x)`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "The points $(-4,92)$, $(-4,-92)$, $(-12,10020)$ and $(-12,-10020)$ lie on $C$."
 @quote: "C\colon\quad y^2=2F(x)." -/
 def paper_claim_points : Prop :=
@@ -68,14 +68,14 @@ def paper_claim_points : Prop :=
 
 /-- Theorem `thm:infinity`: no rational number squares to `2`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "The number $2$ is not the square of a rational number." -/
 def paper_claim_infinity : Prop :=
   ¬ ∃ w : ℚ, w * w = 2
 
 /-- Theorem `thm:mod16`: for integers with `x ≡ 1, 3, 9, 11 (mod 16)`, `y² ≠ 2 F(x)`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "If $x$ and $y$ are integers with $x\equiv 1,3,9$ or $11 \pmod{16}$, then $y^2\ne 2F(x)$." -/
 def paper_claim_mod16 : Prop :=
   ∀ x y : ℤ, (x ≡ 1 [ZMOD 16] ∨ x ≡ 3 [ZMOD 16] ∨ x ≡ 9 [ZMOD 16] ∨ x ≡ 11 [ZMOD 16]) →
@@ -85,7 +85,7 @@ def paper_claim_mod16 : Prop :=
 /-- Theorem `thm:small`: for integers with `|x| ≤ 10⁴`, `y² = 2 F(x)` iff `(x, y)` is one of the
 four listed pairs.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "Let $x$ and $y$ be integers with $|x|\le 10^4$. Then $y^2=2F(x)$ if and only if $(x,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$." -/
 def paper_claim_small : Prop :=
   ∀ x y : ℤ, |x| ≤ 10 ^ 4 →
@@ -95,7 +95,7 @@ def paper_claim_small : Prop :=
 
 /-- Theorem `thm:divisible`: there are no integers `x ≥ 0`, `y` with `y² = 2 F(x)` and `x + 4 ∣ y`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "There are no integers $x\ge 0$ and $y$ with $y^2=2F(x)$ and $x+4\mid y$." -/
 def paper_claim_divisible : Prop :=
   ¬ ∃ x y : ℤ, 0 ≤ x ∧
@@ -106,7 +106,7 @@ def paper_claim_divisible : Prop :=
 `ArithmeticFunction.sigma 1`) and `p² q + 12 = r² s t`, one has `r = p + 4`, and
 `y = (p+4)(p+12)(s−t)` satisfies `y² = 2 F(p)` and `p + 4 ∣ y`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "Let $p,q,r,s,t$ be primes with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$. Then $r=p+4$, and $y=(p+4)(p+12)(s-t)$ is an integer with $y^2=2F(p)$ and $p+4\mid y$."
 @quote: "\varphi(N)=\varphi(n)+12,\qquad \sigma(N)=\sigma(n)+12 ." -/
 def paper_claim_link : Prop :=
@@ -123,7 +123,7 @@ def paper_claim_link : Prop :=
 /-- Corollary `cor:viacurve`: there are no primes `p, q, r, s, t` with the stated conditions, both
 jumps, and `p² q + 12 = r² s t`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "There are no primes $p,q,r,s,t$ with $p\ne q$, with $r,s,t$ pairwise distinct and at least $5$, such that $n=p^2q$ satisfies both jumps and $p^2q+12=r^2st$."
 @quote: "\varphi(N)=\varphi(n)+12,\qquad \sigma(N)=\sigma(n)+12 ." -/
 def paper_claim_viacurve : Prop :=
@@ -135,7 +135,7 @@ def paper_claim_viacurve : Prop :=
 /-- Theorem `thm:den`: for rationals `x, y` with `y² = 2 F(x)` (octic written out), every prime
 dividing the denominator of `x` is `≡ 1` or `7 (mod 8)`.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "Let $x$ and $y$ be rational numbers with $y^2=2F(x)$. Then every prime $p$ that divides the denominator of $x$ satisfies $p\equiv 1$ or $p\equiv 7\pmod 8$."
 @quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
 def paper_claim_den : Prop :=
@@ -147,7 +147,7 @@ def paper_claim_den : Prop :=
 /-- Theorem `thm:bounded`: for coprime integers `a, b` with `1 ≤ b ≤ 50`, `|a| ≤ 3000`, and a
 rational `y` with `y² = 2 F(a/b)` (octic written out), `(a/b, y)` is one of the four pairs.
 @paper: paper/p2q-genus3-curve.tex
-@sha256: acf4fd206e21390a6abe0b87701cc11210260182e49686588bd67b3164707580
+@sha256: 1d494947288ec2e009e4149785f082ec49e5fdb37e4bb9b1660e8b57ae7b460b
 @quote: "Let $a$ and $b$ be coprime integers with $1\le b\le 50$ and $|a|\le 3000$, and let $y$ be a rational number with $y^2=2F(a/b)$. Then $(a/b,y)$ is one of $(-4,92)$, $(-4,-92)$, $(-12,10020)$, $(-12,-10020)$."
 @quote: "F(x)=x^8+20x^7+158x^6+685x^5+2064x^4+4836x^3+7976x^2+5760x-2808" -/
 def paper_claim_bounded : Prop :=

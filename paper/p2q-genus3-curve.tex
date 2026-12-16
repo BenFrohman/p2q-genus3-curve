@@ -186,15 +186,15 @@ It is an open question whether there is a polynomial $f\in\Q[x,y]$ that induces 
 \section{Verification and reproducibility}
 \label{sec:verification}
 
-All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}. This paper describes the commit \texttt{0c348977d9324bc3c410adb229f175124df1229e} (branch \texttt{main}), with toolchain \texttt{leanprover/lean4:v4.26.0} and Mathlib \texttt{v4.26.0} (revision \texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}, as pinned in \texttt{lake-manifest.json}).
+All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}. This paper describes the commit \texttt{207cc879f6c375c33dceab773b7983c6c4fbf7a9} (branch \texttt{main}), with toolchain \texttt{leanprover/lean4:v4.26.0} and Mathlib \texttt{v4.26.0} (revision \texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}, as pinned in \texttt{lake-manifest.json}).
 
-\paragraph{What the continuous-integration runs report.} On that commit, GitHub Actions run 48468114158 (\texttt{Lean CI}) completed \texttt{lake build} (3072 jobs) and the standard-axioms check, and run 48468114215 (\texttt{Kernel certificate}, artifact 16367964342) rebuilt the development, scanned every tracked \texttt{.lean} file, and listed the axioms of every theorem in the twelve built modules. All 92 theorem entries in that list (the 87 theorems and lemmas written in the source, and 5 equation lemmas that Lean generates automatically) depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or on no axiom at all. There is no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or user-declared \texttt{axiom}, and \texttt{lean4checker} (tag v4.26.0) replays all 12 modules through the kernel without failure. The two kernel certificates \lean{P2qGenus3.Cert.cert_points} and \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} are evaluated by kernel reduction (\texttt{decide +kernel}) only.
+\paragraph{What the continuous-integration runs report.} On that commit, GitHub Actions run 49676126198 (\texttt{Lean CI}) completed \texttt{lake build} (3072 jobs) and the standard-axioms check, and run 49676126383 (\texttt{Kernel certificate}, artifact \texttt{16944881542}) rebuilt the development, scanned every tracked \texttt{.lean} file, and listed the axioms of every theorem in the twelve built modules. All 92 theorem entries in that list (the 87 theorems and lemmas written in the source, and 5 equation lemmas that Lean generates automatically) depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or on no axiom at all. There is no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or user-declared \texttt{axiom}, and \texttt{lean4checker} (tag v4.26.0) replays all 12 modules through the kernel without failure. The two kernel certificates \lean{P2qGenus3.Cert.cert_points} and \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} are evaluated by kernel reduction (\texttt{decide +kernel}) only. The Truth Gate (run 49676126088), PDF (run 49676126587) and layout (run 49676126085) workflows also ran on that commit.
 
 \paragraph{How to reproduce.} Install \href{https://github.com/leanprover/elan}{elan}, then:
 \begin{verbatim}
 git clone https://github.com/BenFrohman/p2q-genus3-curve
 cd p2q-genus3-curve
-git checkout 0c348977d9324bc3c410adb229f175124df1229e
+git checkout 207cc879f6c375c33dceab773b7983c6c4fbf7a9
 cat lean-toolchain
 lake exe cache get
 lake build
