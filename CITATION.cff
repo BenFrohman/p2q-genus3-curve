@@ -9,15 +9,18 @@ authors:
     orcid: "https://orcid.org/0009-0006-7068-3718"
     affiliation: "Independent Researcher, Texas, United States"
 license: Apache-2.0
-doi: "10.5281/zenodo.25224128"
+doi: "10.5281/zenodo.25262063"
 date-released: "2026-12-15"
 version: "1.0.1"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25224128"
-    description: "Zenodo version DOI of this published version (record 25224128, 15 December 2026)"
+    value: "10.5281/zenodo.25262063"
+    description: "Zenodo version DOI of this published version (record 25262063, version 1.0.1, 15 December 2026)"
   - type: doi
     value: "10.5281/zenodo.25224127"
     description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25224128"
+    description: "Zenodo version DOI of the earlier v1.0 record 25224128"
 repository-code: "https://github.com/BenFrohman/p2q-genus3-curve"
 url: "https://github.com/BenFrohman/p2q-genus3-curve"
