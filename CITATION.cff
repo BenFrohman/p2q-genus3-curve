@@ -10,5 +10,13 @@ authors:
     affiliation: "Independent Researcher, Texas, United States"
 license: Apache-2.0
 doi: "10.5281/zenodo.25224128"
+date-released: "2026-12-15"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25224128"
+    description: "Zenodo version DOI of this published version (record 25224128, 15 December 2026)"
+  - type: doi
+    value: "10.5281/zenodo.25224127"
+    description: "Zenodo concept DOI (all versions)"
 repository-code: "https://github.com/BenFrohman/p2q-genus3-curve"
 url: "https://github.com/BenFrohman/p2q-genus3-curve"
