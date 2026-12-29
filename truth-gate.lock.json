@@ -3,7 +3,7 @@
   "repo": "BenFrohman/p2q-genus3-curve",
   "toolchain": "leanprover/lean4:v4.26.0",
   "semantics": "P2qGenus3/Semantics.lean",
-  "generatedAtCommit": "cf7da458b97d05904f81a2b4c2141ae813b6b444",
+  "generatedAtCommit": "a6db8090b2b72b9da3d91bf1836895c38d9cb26a",
   "approval": {
     "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -25,7 +25,7 @@
     "IntegralPointsConjecture": "OPEN. Named Prop P2qGenus3.IntegralPointsConjecture (Open.lean); not assumed anywhere.",
     "note": "Chabauty-Coleman and the Mordell-Weil rank of the Jacobian are not in Lean or Mathlib. Python search output is a heuristic only."
   },
-  "transcriptionRegionSha256": "e991fc507cf28fef38651c266babb181085e3895d681d3bcf48c7763f17f5e80",
+  "transcriptionRegionSha256": "7c7a6bd9a47a4aef6c8da9350acbf63e2639b49ed9118820fe5310ddabc212da",
   "entries": [
     {
       "id": "sqfree",
