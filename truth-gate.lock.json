@@ -18,7 +18,7 @@
   ],
   "paper": {
     "path": "paper/p2q-genus3-curve.tex",
-    "sha256": "8fbf507ac6d9e79974bf5a2be77d094073268c46d6f2a2e8311cf4466ef9f81b"
+    "sha256": "80d8a66c91602651a0035db697798682a9767b3e35cd213c8bde9652b196bed5"
   },
   "open": {
     "RationalPointsConjecture": "OPEN. Named Prop P2qGenus3.RationalPointsConjecture (Open.lean); not assumed anywhere.",
