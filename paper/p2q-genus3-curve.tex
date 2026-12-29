@@ -11,7 +11,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \sloppy
 \emergencystretch=3em
-\newcommand{\zenodoDOI}{10.5281/zenodo.25262063}
+\newcommand{\zenodoDOI}{10.5281/zenodo.25746952}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 
@@ -19,7 +19,7 @@
 \author{Benjamin Stanley Frohman\\
 Independent Researcher, Texas, United States\\
 ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
-\date{December 15, 2026}
+\date{Version v1.0.2\\ December 29, 2026\\ DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}\\ Concept DOI: 10.5281/zenodo.25224127}
 
 \begin{document}
 \maketitle
@@ -186,15 +186,17 @@ It is an open question whether there is a polynomial $f\in\Q[x,y]$ that induces 
 \section{Verification and reproducibility}
 \label{sec:verification}
 
-All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}. This paper describes the commit \texttt{207cc879f6c375c33dceab773b7983c6c4fbf7a9} (branch \texttt{main}), with toolchain \texttt{leanprover/lean4:v4.26.0} and Mathlib \texttt{v4.26.0} (revision \texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}, as pinned in \texttt{lake-manifest.json}).
+All Lean statements above are in the repository \href{https://github.com/BenFrohman/p2q-genus3-curve}{BenFrohman/p2q-genus3-curve}. Version v1.0.2 of this paper describes the merge commit of PR \#11 to main, certified by the run recorded in the Zenodo bundle, with toolchain \texttt{leanprover/lean4:v4.26.0} and Mathlib \texttt{v4.26.0} (revision \texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}, as pinned in \texttt{lake-manifest.json}).
 
-\paragraph{What the continuous-integration runs report.} On that commit, GitHub Actions run 49676126198 (\texttt{Lean CI}) completed \texttt{lake build} (3072 jobs) and the standard-axioms check, and run 49676126383 (\texttt{Kernel certificate}, artifact \texttt{16944881542}) rebuilt the development, scanned every tracked \texttt{.lean} file, and listed the axioms of every theorem in the twelve built modules. All 92 theorem entries in that list (the 87 theorems and lemmas written in the source, and 5 equation lemmas that Lean generates automatically) depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or on no axiom at all. There is no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or user-declared \texttt{axiom}, and \texttt{lean4checker} (tag v4.26.0) replays all 12 modules through the kernel without failure. The two kernel certificates \lean{P2qGenus3.Cert.cert_points} and \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} are evaluated by kernel reduction (\texttt{decide +kernel}) only. The Truth Gate (run 49676126088), PDF (run 49676126587) and layout (run 49676126085) workflows also ran on that commit.
+\paragraph{What the continuous-integration runs report.} For version v1.0.2, the kernel certificate is for the merge commit of PR \#11 to main, certified by the run recorded in the Zenodo bundle. It uses the unpatched stock lean4checker together with the replay-coverage gate. A module that defines no declarations of its own is exempt only when every project module it imports was replayed individually, and every such exemption is recorded by name.
+
+\paragraph{Earlier verification.} The earlier verification below ran on commit \texttt{207cc879f6c375c33dceab773b7983c6c4fbf7a9}. On that commit, GitHub Actions run 49676126198 (\texttt{Lean CI}) completed \texttt{lake build} (3072 jobs) and the standard-axioms check, and run 49676126383 (\texttt{Kernel certificate}, artifact \texttt{16944881542}) rebuilt the development, scanned every tracked \texttt{.lean} file, and listed the axioms of every theorem in the twelve built modules. All 92 theorem entries in that list (the 87 theorems and lemmas written in the source, and 5 equation lemmas that Lean generates automatically) depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or on no axiom at all. There is no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or user-declared \texttt{axiom}, and \texttt{lean4checker} (tag v4.26.0) replays all 12 modules through the kernel without failure. The two kernel certificates \lean{P2qGenus3.Cert.cert_points} and \lean{P2qGenus3.Cert.cert_rat_0}, \dots, \lean{P2qGenus3.Cert.cert_rat_5} are evaluated by kernel reduction (\texttt{decide +kernel}) only. The Truth Gate (run 49676126088), PDF (run 49676126587) and layout (run 49676126085) workflows also ran on that commit.
 
 \paragraph{How to reproduce.} Install \href{https://github.com/leanprover/elan}{elan}, then:
 \begin{verbatim}
 git clone https://github.com/BenFrohman/p2q-genus3-curve
 cd p2q-genus3-curve
-git checkout 207cc879f6c375c33dceab773b7983c6c4fbf7a9
+git checkout <merge commit of PR #11 to main, recorded in the Zenodo bundle>
 cat lean-toolchain
 lake exe cache get
 lake build
@@ -205,7 +207,7 @@ The command \texttt{lake build} must finish without error; \texttt{AxiomCheck.le
 
 \paragraph{What the kernel does and does not check.} The kernel checks that the Lean development proves the Lean statements named in the theorem headers. That the English sentence of each theorem says the same as its Lean statement is a separate check, which a reader can make by comparing the two. The determination of all rational points of $C$ is not proved and is not claimed.
 
-\paragraph{Archived record.} Zenodo: \href{https://doi.org/\zenodoDOI}{doi:\zenodoDOI}.
+\paragraph{Data and code availability.} The paper and the Lean source for version v1.0.2 are archived on Zenodo: \href{https://doi.org/\zenodoDOI}{doi:\zenodoDOI}. All versions share the concept DOI \href{https://doi.org/10.5281/zenodo.25224127}{10.5281/zenodo.25224127}. The Zenodo bundle contains the source of the merge commit of PR \#11 to main, certified by the run recorded in the Zenodo bundle.
 
 \paragraph{Use of AI.} Grok AI assisted with scaffolding and collaboration on the Lean development and on this manuscript. Grok is not an author or co-author; Benjamin Stanley Frohman is the sole author and is responsible for the content.
 
@@ -220,6 +222,6 @@ The command \texttt{lake build} must finish without error; \texttt{AxiomCheck.le
 \end{thebibliography}
 
 \bigskip
-\noindent\textcopyright{} 2026 Benjamin Stanley Frohman. Paper licensed under CC BY 4.0; Lean source under Apache-2.0. Preprint, version 1.0.1, published 15 December 2026. Zenodo DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}.
+\noindent\textcopyright{} 2026 Benjamin Stanley Frohman. Paper licensed under CC BY 4.0; Lean source under Apache-2.0. Preprint, version 1.0.2, published 29 December 2026. Zenodo DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}.
 
 \end{document}

@@ -65,6 +65,11 @@ jobs:
           python3 certificates/tools/check_audit.py cert-out/axioms.raw.txt > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           tail -1 cert-out/axioms.txt
       - name: Stock lean4checker replay and source-module coverage gate
+        env:
+          # P2qGenus3.Cert peaked at 11.6 GB and 12.36 GB on the last two runs.
+          # The ubuntu-latest runner has 16 GB. This budget stops a replay before
+          # the runner itself runs out of memory, while allowing this module to finish.
+          REPLAY_MEMORY_BUDGET_MB: "14500"
         # Stock, unmodified checker (leanchecker shipped with the toolchain, or the official
         # lean4checker release tag), run with -v. Every Lean source module is replayed, then
         # the replay-coverage gate fails the job unless every one of them was replayed.
@@ -173,9 +178,9 @@ jobs:
             fi
             echo "=== stock replay $m ==="
             if [ -x "$PREFIX/bin/leanchecker" ]; then
-              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 ci/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             else
-              python3 ci/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 ci/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             fi
             if grep -E "^replaying " cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; then :; fi
           done < cert-out/source-modules.txt
