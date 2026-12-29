@@ -133,7 +133,16 @@ jobs:
                   if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0 and _olean(rel0):
                       print(f"built with lake: {m}")
                   else:
-                      print(f"skipped (not built by Lake): {rel0}")
+                      libdir = next((d for d in (".lake/build/lib/lean", ".lake/build/lib", "build/lib") if pathlib.Path(d).is_dir()), ".lake/build/lib/lean")
+                      out = pathlib.Path(libdir) / rel0.with_suffix(".olean")
+                      out.parent.mkdir(parents=True, exist_ok=True)
+                      rc = subprocess.run(["lake", "env", "lean", "-o", str(out), str(rel0)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+                      if rc == 0 and _olean(rel0):
+                          print(f"compiled directly: {m}")
+                      else:
+                          if out.exists():
+                              out.unlink()
+                          print(f"skipped (not built by Lake): {rel0}")
                   continue
               if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                   print(f"built with lake: {m}")
